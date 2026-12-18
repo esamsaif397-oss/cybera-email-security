@@ -21,7 +21,8 @@ FONT_REGISTERED = False
 
 def register_font():
     global FONT_REGISTERED
-    if FONT_REGISTERED:
+    if FONT_REGISTERED or FONT_NAME in pdfmetrics.getRegisteredFontNames():
+        FONT_REGISTERED = True
         return
     path = os.path.join(current_app.static_folder, "fonts", "NotoNaskhArabic-Regular.ttf")
     pdfmetrics.registerFont(TTFont(FONT_NAME, path))

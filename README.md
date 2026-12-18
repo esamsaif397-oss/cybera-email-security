@@ -21,7 +21,7 @@
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python run.py
+.venv/bin/python app.py
 ```
 
 ثم افتح `http://127.0.0.1:5000`. الخادم المحلي مربوت على `127.0.0.1` فقط.
@@ -83,5 +83,6 @@ app/
   templates/       صفحات RTL
   static/          CSS/JS والخط
 tests/             اختبارات pytest
-run.py             نقطة التشغيل المحلية
+app.py             نقطة التشغيل المحلية الأساسية
+run.py             نقطة تشغيل بديلة للتوافق
 ```

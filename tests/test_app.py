@@ -202,3 +202,91 @@ def test_delete_account_cascades_scans(app, client):
 def test_csrf_is_required(client):
     response = client.post("/login", data={"email": "user@example.com", "password": "Passw0rd"})
     assert response.status_code == 400
+
+
+def test_settings_sender_scan_export_and_delete_all(app, client):
+    create_user(app)
+    login(client)
+    for path in ["/dashboard", "/scan", "/scans", "/settings", "/privacy"]:
+        assert client.get(path).status_code == 200
+    token = set_csrf(client)
+    response = client.post("/settings", data={
+        "name": "Updated User",
+        "email": "user@example.com",
+        "csrf_token": token,
+    })
+    assert response.status_code == 302
+    token = set_csrf(client)
+    response = client.post("/scan", data={
+        "input_mode": "sender",
+        "sender_name": "Microsoft Security",
+        "sender_email": "security@microsoft-support.xyz",
+        "sender_subject": "Verify your account",
+        "csrf_token": token,
+    })
+    assert response.status_code == 302
+    with app.app_context():
+        scan = get_db().execute("SELECT * FROM scans").fetchone()
+        scan_id = scan["id"]
+    assert client.get(f"/scans/{scan_id}").status_code == 200
+    assert client.get(f"/scans/{scan_id}/pdf").status_code == 200
+    assert client.get("/scans/export").status_code == 200
+    assert client.get("/scans?q=Microsoft&result=phishing").status_code == 200
+    token = set_csrf(client)
+    assert client.post("/scans/delete-all", data={"csrf_token": token}).status_code == 302
+    with app.app_context():
+        assert get_db().execute("SELECT COUNT(*) FROM scans").fetchone()[0] == 0
+
+
+def test_txt_upload_and_encrypted_content(app, client):
+    create_user(app)
+    login(client)
+    token = set_csrf(client)
+    response = client.post("/scan", data={
+        "input_mode": "upload",
+        "message_file": (io.BytesIO(b"Normal message body"), "message.txt"),
+        "save_content": "on",
+        "csrf_token": token,
+    }, content_type="multipart/form-data")
+    assert response.status_code == 302
+    with app.app_context():
+        scan = get_db().execute("SELECT * FROM scans").fetchone()
+        scan_id = scan["id"]
+        assert scan["content"].startswith("fernet:")
+        assert decrypt_text(scan["content"]) == "Normal message body"
+    assert "Normal message body" in client.get(f"/scans/{scan_id}").get_data(as_text=True)
+
+
+def test_sqlite_data_persists_across_restart(tmp_path):
+    database = str(tmp_path / "persistent.sqlite")
+    config = {
+        "TESTING": True,
+        "SECRET_KEY": "persistent-test-secret",
+        "DATABASE": database,
+        "APP_ENV": "development",
+        "MISTRAL_API_KEY": None,
+    }
+    first_app = create_app(config)
+    with first_app.app_context():
+        db = get_db()
+        cursor = db.execute(
+            "INSERT INTO users (name, email, password_hash, verified) VALUES (?, ?, ?, 1)",
+            ("Persistent User", "persistent@example.com", generate_password_hash("Passw0rd")),
+        )
+        user_id = cursor.lastrowid
+        db.execute(
+            """INSERT INTO scans (user_id, subject, result, risk_level, risk_score, analysis_json, links_json)
+               VALUES (?, ?, 'safe', 'low', 0, '{}', '[]')""",
+            (user_id, "persistent scan"),
+        )
+        db.commit()
+
+    second_app = create_app(dict(config))
+    with second_app.app_context():
+        db = get_db()
+        user = db.execute("SELECT * FROM users WHERE email = ?", ("persistent@example.com",)).fetchone()
+        assert user is not None
+        assert user["name"] == "Persistent User"
+        scan = db.execute("SELECT * FROM scans WHERE user_id = ?", (user["id"],)).fetchone()
+        assert scan is not None
+        assert scan["subject"] == "persistent scan"
