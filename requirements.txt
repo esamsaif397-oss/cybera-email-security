@@ -1,0 +1,5 @@
+Flask>=3.1,<4
+reportlab>=4,<6
+arabic-reshaper>=3,<4
+python-bidi>=0.6,<1
+cryptography>=42,<47

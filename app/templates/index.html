@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Cybera — فحص البريد وكشف التصيد{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">أمن سيبراني مدعوم بالذكاء الاصطناعي</span>
+        <h1>افحص رسائل بريدك قبل أن تتفاعل معها</h1>
+        <p>Cybera يحلل المرسل والروابط والمرفقات ومحتوى الرسالة، ويظهر مستوى الخطورة وأسباب النتيجة وتوصيات أمنية واضحة.</p>
+        <div class="hero-actions">
+            <a class="button" href="{{ url_for('auth.signup') }}">ابدأ الفحص المجاني</a>
+            <a class="button button-secondary" href="{{ url_for('auth.login') }}">تسجيل الدخول</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="hero-card-header"><span class="status-dot"></span> محرك الفحص</div>
+        <div class="scan-visual">
+            <div><span>المرسل</span><strong>تحقق من النطاق</strong></div>
+            <div><span>الروابط</span><strong>فحص الوجهة</strong></div>
+            <div><span>المحتوى</span><strong>مؤشرات التصيد</strong></div>
+            <div><span>الأسلوب</span><strong>تقدير احتمالي</strong></div>
+        </div>
+        <p class="muted">لا نفتح الروابط المشبوهة تلقائيًا ولا نشارك الرسالة دون موافقتك.</p>
+    </div>
+</section>
+<section class="section-grid" aria-label="ميزات التطبيق">
+    <article class="feature-card"><h2>فحص بثلاث طرق</h2><p>الصق النص، أدخل بيانات المرسل، أو ارفع ملف EML/TXT.</p></article>
+    <article class="feature-card"><h2>تقرير واضح</h2><p>نتيجة ومستوى خطورة ونسبة مخاطر ومؤشرات وأسباب وتوصيات.</p></article>
+    <article class="feature-card"><h2>سجل دائم</h2><p>ابحث في فحوصاتك السابقة وصدّر التقارير أو احذفها عند الرغبة.</p></article>
+</section>
+<section class="notice-card">
+    <h2>تحليل الذكاء الاصطناعي كتقدير</h2>
+    <p>لا يمكن الجزم بكون الرسالة مكتوبة بالذكاء الاصطناعي من النص وحده. تعرض Cybera مؤشرات واحتمالية وثقة في التحليل، وليس حقيقة مؤكدة.</p>
+</section>
+{% endblock %}
