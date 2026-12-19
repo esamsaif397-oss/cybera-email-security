@@ -4,6 +4,8 @@
 
 Phase 4 prepares the product and technical foundation for a private Beta. It does not deploy the application, merge a pull request, change Cloudflare settings, or claim a successful real Mistral connection.
 
+**Beta release status: blocked pending external Cloudflare diagnosis, a valid secure Mistral key and successful real connection, and explicit production/deployment approval.**
+
 ## Implemented improvements
 
 ### Technical
@@ -22,6 +24,7 @@ Phase 4 prepares the product and technical foundation for a private Beta. It doe
 ## Local verification
 
 - `.venv/bin/pytest -q` — **36 passed**.
+- PR #5 GitHub Actions run `50470091714` / job `155728942311` — **success**, with `36 passed in 5.42s` in the CI log.
 - `.venv/bin/bandit -r app scripts -q` — **no issues**.
 - `pip-audit` for both requirements files — **no known vulnerabilities**; `pip check` — **clean**.
 - Python compilation and `git diff --check` — **passed**.
@@ -44,9 +47,17 @@ Before any public or customer-visible Beta release:
 - Review the Cloudflare dashboard build log and external build configuration with an authorized Cloudflare user. No Cloudflare setting was changed in this work.
 - Obtain explicit approval before deployment or merging any pull request.
 
+## PR #5 final monitoring
+
+- Monitored head: `f830b0e84fec4e5f22d15bba9dd668138600d621`.
+- GitHub Actions completed successfully: run `50470091714`, job `155728942311`, **36 passed in 5.42s**.
+- Cloudflare Workers Builds completed with `failure`: check run `155728872981`, build ID `ef51bfd4-5b1b-4447-bcf3-598e812cdeb5`, duration 23 seconds.
+- The Cloudflare check has zero annotations and no error text; the dashboard returned HTTP 403. No root cause is claimed and no Cloudflare setting was changed.
+- Machine-readable evidence: [ci-results.json](ci-results.json). These identifiers describe the monitored code head; a documentation-only follow-up can create new build IDs visible on PR #5.
+
 ## External blockers and limits
 
-- **Cloudflare Workers Builds:** the monitored PR #4 head failed externally. The available check metadata had no annotations or build log, and the dashboard returned HTTP 403. The root cause remains unverified; see [Cloudflare review](../phase-three/cloudflare-review.md).
+- **Cloudflare Workers Builds:** PR #4 and PR #5 heads failed externally. The available check metadata had no annotations or build log, and the dashboard returned HTTP 403. The root cause remains unverified; see [Cloudflare review](../phase-three/cloudflare-review.md) and [PR #5 CI evidence](ci-results.json).
 - **Mistral AI:** the real request returned HTTP 401. Local fallback works, but real inference is not verified; see [Mistral evidence](../phase-three/mistral-smoke.json).
 - **Evaluation data:** the 200-message set is synthetic and template-based, not a real-world accuracy benchmark; see [Phase 3 report](../phase-three/report.md).
 - **Production services:** public deployment, production HTTPS, SMTP delivery, and real-user data were not tested.
