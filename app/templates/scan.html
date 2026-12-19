@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}فحص بريد إلكتروني — Cybera{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">محرك التحليل</span><h1>فحص رسالة بريد إلكتروني</h1><p class="muted">اختر طريقة الإدخال ثم راجع خيارات الحفظ والذكاء الاصطناعي.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="panel scan-form" data-loading-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="mode-tabs" role="tablist" aria-label="طريقة إدخال الرسالة">
+        <label><input type="radio" name="input_mode" value="paste" checked> لصق النص</label>
+        <label><input type="radio" name="input_mode" value="sender"> بيانات المرسل</label>
+        <label><input type="radio" name="input_mode" value="upload"> رفع ملف EML/TXT</label>
+    </div>
+    <div data-mode-panel="paste" class="mode-panel">
+        <label>عنوان الرسالة<input type="text" name="subject" placeholder="مثال: تحديث حسابك"></label>
+        <label>نص الرسالة<textarea name="body" rows="10" placeholder="الصق محتوى الرسالة هنا..."></textarea></label>
+    </div>
+    <div data-mode-panel="sender" class="mode-panel" hidden>
+        <label>اسم المرسل<input type="text" name="sender_name" placeholder="مثال: Microsoft Security"></label>
+        <label>عنوان بريد المرسل<input type="text" name="sender_email" placeholder="example@domain.com" dir="ltr"></label>
+        <label>عنوان الرسالة<input type="text" name="sender_subject" placeholder="اختياري"></label>
+    </div>
+    <div data-mode-panel="upload" class="mode-panel" hidden>
+        <label>ملف الرسالة<input type="file" name="message_file" accept=".eml,.txt"></label>
+        <p class="muted">الحد الأقصى 2 ميجابايت. تتم قراءة الملف محليًا ولا تفتح أي روابط أو مرفقات.</p>
+    </div>
+    <div class="check-grid">
+        <label class="check-label"><input type="checkbox" name="save_content"> حفظ نص الرسالة في السجل</label>
+        <label class="check-label"><input type="checkbox" name="allow_ai"> إرسال النص إلى Mistral AI لتحليل الأسلوب</label>
+    </div>
+    <p class="muted">بدون الموافقة على إرسال النص، يستخدم التحليل المحلي للمؤشرات الأسلوبية فقط. حفظ المحتوى اختياري ولا تُحفظ كلمات المرور في سجل الفحص.</p>
+    <button class="button" type="submit">ابدأ الفحص</button>
+</form>
+{% endblock %}

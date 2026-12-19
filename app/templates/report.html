@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}تقرير الفحص #{{ scan.id }} — Cybera{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">تقرير رقم {{ scan.id }}</span><h1>نتيجة فحص الرسالة</h1><p class="muted">{{ scan.created_at }} UTC</p></div>
+    <a class="button button-secondary" href="{{ url_for('scans.download_pdf', scan_id=scan.id) }}">تحميل التقرير PDF</a>
+</div>
+<section class="result-hero result-{{ scan.result }}">
+    <div><span class="result-label">النتيجة النهائية</span><h2>{{ result_labels[scan.result] }}</h2><p>مستوى الخطورة: {{ risk_labels[scan.risk_level] }}</p></div>
+    <div class="score-box"><strong>{{ scan.risk_score }}</strong><span>من 100</span></div>
+</section>
+<section class="panel">
+    <h2>بيانات المرسل والرسالة</h2>
+    <dl class="detail-grid">
+        <div><dt>اسم المرسل</dt><dd>{{ scan.sender_name or '—' }}</dd></div>
+        <div><dt>بريد المرسل</dt><dd dir="ltr">{{ scan.sender_email or '—' }}</dd></div>
+        <div><dt>النطاق</dt><dd dir="ltr">{{ scan.domain or '—' }}</dd></div>
+        <div><dt>عنوان الرسالة</dt><dd>{{ scan.subject or 'بدون عنوان' }}</dd></div>
+        <div><dt>عدد الروابط المشبوهة</dt><dd>{{ analysis.links|selectattr('score', 'ge', 10)|list|length }}</dd></div>
+        <div><dt>حالة حفظ المحتوى</dt><dd>{{ 'محفوظ بموافقتك' if scan.message_status == 'saved' else 'غير محفوظ' }}</dd></div>
+    </dl>
+</section>
+<section class="panel">
+    <h2>مؤشرات التصيد والاحتيال</h2>
+    {% if analysis.indicators %}
+        <ul class="indicator-list">
+            {% for item in analysis.indicators %}
+                <li><div><strong>{{ item.title }}</strong><p>{{ item.description }}</p></div><span class="score-chip">+{{ item.score }}</span></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-state">لم يتم العثور على مؤشرات واضحة. لا يعني ذلك الأمان القطعي.</p>
+    {% endif %}
+</section>
+<section class="panel">
+    <h2>الروابط المكتشفة</h2>
+    {% if analysis.links %}
+        <div class="link-list">
+            {% for item in analysis.links %}
+                <div class="link-item"><code dir="ltr">{{ item.url }}</code><span>{{ item.domain or 'نطاق غير معروف' }} — خطورة {{ item.score }}/100</span>{% for reason in item.reasons %}<small>{{ reason }}</small>{% endfor %}</div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">لم يتم اكتشاف روابط.</p>
+    {% endif %}
+</section>
+<section class="panel">
+    <h2>تحليل أسلوب الكتابة — تقدير احتمالي</h2>
+    {% set ai = analysis.ai_analysis %}
+    <div class="ai-summary"><strong>{{ ai.probability }}%</strong><span>احتمالية مولدة آليًا — ثقة {{ ai.confidence }}%</span></div>
+    <p>{{ ai.label }}</p>
+    {% if ai.human_indicators %}<h3>مؤشرات كتابة بشرية</h3><ul>{% for item in ai.human_indicators %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+    {% if ai.machine_indicators %}<h3>مؤشرات توليد آلي</h3><ul>{% for item in ai.machine_indicators %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+    {% if ai.warning %}<p class="warning-text">{{ ai.warning }}</p>{% endif %}
+    <p class="muted">{{ ai.disclaimer }}</p>
+</section>
+<section class="panel">
+    <h2>التوصيات الأمنية</h2>
+    <ul class="recommendation-list">{% for item in analysis.recommendations %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>
+{% if content %}
+<section class="panel"><details><summary>عرض نص الرسالة المحفوظ</summary><pre class="message-content">{{ content }}</pre></details></section>
+{% endif %}
+<div class="action-row">
+    <form method="post" action="{{ url_for('scans.rescan', scan_id=scan.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-secondary" type="submit">إعادة الفحص</button></form>
+    <form method="post" action="{{ url_for('scans.delete_scan', scan_id=scan.id) }}" data-confirm="هل تريد حذف هذا التقرير؟"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-danger" type="submit">حذف التقرير</button></form>
+    <a class="button button-secondary" href="{{ url_for('scans.history') }}">العودة للسجل</a>
+</div>
+{% endblock %}

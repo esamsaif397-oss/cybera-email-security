@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}تسجيل الدخول — Cybera{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <h1>تسجيل الدخول</h1>
+    <p class="muted">ادخل بحسابك لمتابعة الفحوصات والسجل.</p>
+    <form method="post" class="stack-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>البريد الإلكتروني<input type="email" name="email" value="{{ email or '' }}" required autocomplete="email"></label>
+        <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="button" type="submit">تسجيل الدخول</button>
+    </form>
+    <div class="auth-links">
+        <a href="{{ url_for('auth.forgot_password') }}">نسيت كلمة المرور؟</a>
+        <a href="{{ url_for('auth.signup') }}">إنشاء حساب جديد</a>
+    </div>
+    <details class="subtle-details">
+        <summary>لم يصلك رابط تفعيل الحساب؟</summary>
+        <form method="post" action="{{ url_for('auth.resend_verification') }}" class="stack-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label>البريد الإلكتروني<input type="email" name="email" value="{{ email or '' }}" required></label>
+            <button class="button button-secondary" type="submit">إرسال رابط جديد</button>
+        </form>
+    </details>
+</section>
+{% endblock %}
