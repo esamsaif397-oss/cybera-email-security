@@ -73,6 +73,7 @@ Verification commands and results:
 - `.venv/bin/pip-audit -r requirements.txt` — **no known vulnerabilities**.
 - `.venv/bin/pip-audit -r requirements-dev.txt` — **no known vulnerabilities**.
 - `.venv/bin/pip check` — **no broken requirements**.
+- PR #4 GitHub Actions run `50469276854` / job `155726349090` — **success**, with `34 passed in 7.70s` in the CI log.
 - Existing tests also cover CSRF, XSS, SQL injection, upload validation, user isolation, session invalidation, and encrypted content.
 
 ## 4. Mistral AI smoke test
@@ -120,9 +121,11 @@ Evidence: [performance-results.json](performance-results.json). This is a limite
 
 ## 8. Cloudflare Workers Builds
 
-GitHub Actions tests passed, but the external `Workers Builds: cybera-email-security` check failed for PRs #1–#3. The GitHub check metadata has no build log, and the Cloudflare dashboard URL returned HTTP 403 to this sandbox. The branch also has no local Wrangler/Worker build configuration to diagnose.
+GitHub Actions tests passed for PRs #1–#3 and for the monitored PR #4 head `5fd49ef`. The external `Workers Builds: cybera-email-security` check failed for PRs #1–#3 and again for PR #4.
 
-The external failure is confirmed; its root cause is **not available from the accessible evidence**. See [cloudflare-review.md](cloudflare-review.md). No Cloudflare setting or integration was changed.
+For PR #4, check run `155726373333` failed after 28 seconds with build ID `e5b20465-b36e-45b3-b06b-3cd6dec7fd5b`. The GitHub check metadata has zero annotations and no build log, and the Cloudflare dashboard URL returned HTTP 403 to this sandbox. The branch also has no local Wrangler/Worker build configuration to diagnose.
+
+The external failure is confirmed; its root cause is **not available from the accessible evidence**. See [cloudflare-review.md](cloudflare-review.md) and [ci-results.json](ci-results.json). No Cloudflare setting or integration was changed. These identifiers describe the monitored code head; later documentation-only pushes can create new build IDs visible on PR #4.
 
 ## 9. Remaining limitations
 
@@ -143,3 +146,4 @@ The external failure is confirmed; its root cause is **not available from the ac
 - [Performance results](performance-results.json)
 - [Mistral smoke result](mistral-smoke.json)
 - [Cloudflare review](cloudflare-review.md)
+- [Final PR #4 CI evidence](ci-results.json)
