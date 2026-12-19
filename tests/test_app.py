@@ -613,3 +613,46 @@ def test_csv_formula_prefix_with_leading_whitespace():
     for value in (" =1+1", "\t=1+1", "\r@cmd", "\n+1"):
         assert csv_safe(value).startswith("'")
     assert csv_safe("Normal") == "Normal"
+
+
+def test_rate_limit_is_shared_across_app_instances(tmp_path):
+    config = {
+        "TESTING": True,
+        "SECRET_KEY": "shared-rate-limit-test-secret",
+        "DATABASE": str(tmp_path / "shared-rate-limit.sqlite"),
+        "APP_ENV": "development",
+        "MISTRAL_API_KEY": None,
+    }
+    first_app = create_app(config)
+    second_app = create_app(dict(config))
+    create_user(first_app)
+    first_client = first_app.test_client()
+    second_client = second_app.test_client()
+    for index in range(5):
+        client = first_client if index % 2 == 0 else second_client
+        token = set_csrf(client)
+        response = client.post("/login", data={
+            "email": "user@example.com",
+            "password": "wrong-password",
+            "csrf_token": token,
+        })
+        assert response.status_code == 400
+    token = set_csrf(second_client)
+    response = second_client.post("/login", data={
+        "email": "user@example.com",
+        "password": "wrong-password",
+        "csrf_token": token,
+    })
+    assert response.status_code == 429
+    with first_app.app_context():
+        row = get_db().execute(
+            "SELECT count FROM rate_limits WHERE key LIKE 'login:%'"
+        ).fetchone()
+        assert row["count"] == 5
+
+
+def test_health_endpoint_is_public_and_minimal(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+    assert response.headers["X-Content-Type-Options"] == "nosniff"

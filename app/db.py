@@ -36,6 +36,12 @@ CREATE TABLE IF NOT EXISTS scans (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS rate_limits (
+    key TEXT PRIMARY KEY,
+    window INTEGER NOT NULL,
+    count INTEGER NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_scans_user_created ON scans(user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_scans_user_result ON scans(user_id, result);
 """

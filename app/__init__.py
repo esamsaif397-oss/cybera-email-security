@@ -2,7 +2,7 @@ import os
 import secrets
 from datetime import timedelta
 
-from flask import Flask, g, redirect, render_template, session, url_for
+from flask import Flask, g, jsonify, redirect, render_template, session, url_for
 
 from . import db
 from .auth import bp as auth_bp
@@ -95,6 +95,10 @@ def create_app(test_config=None):
     @app.get("/privacy")
     def privacy():
         return render_template("privacy.html")
+
+    @app.get("/health")
+    def health():
+        return jsonify({"status": "ok"})
 
     @app.errorhandler(400)
     def bad_request(error):

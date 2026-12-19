@@ -5,7 +5,6 @@ import smtplib
 import time
 from email.message import EmailMessage
 from functools import wraps
-from threading import Lock
 
 from flask import abort, current_app, flash, g, redirect, request, session, url_for
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
@@ -13,20 +12,27 @@ from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from .db import get_db
 
 
-_RATE_LIMIT_LOCK = Lock()
-
-
 def check_rate_limit(key, limit, window_seconds):
-    now = time.monotonic()
-    limits = current_app.extensions.setdefault("cybera_rate_limits", {})
-    with _RATE_LIMIT_LOCK:
-        entries = [timestamp for timestamp in limits.get(key, []) if now - timestamp < window_seconds]
-        if len(entries) >= limit:
-            limits[key] = entries
-            return False
-        entries.append(now)
-        limits[key] = entries
-        return True
+    if limit <= 0 or window_seconds <= 0:
+        return False
+    window = int(time.time() / window_seconds)
+    db = get_db()
+    db.execute(
+        "INSERT OR IGNORE INTO rate_limits (key, window, count) VALUES (?, ?, 0)",
+        (key, window),
+    )
+    cursor = db.execute(
+        """
+        UPDATE rate_limits
+        SET count = CASE WHEN window = ? THEN count + 1 ELSE 1 END,
+            window = ?
+        WHERE key = ?
+          AND (window <> ? OR count < ?)
+        """,
+        (window, window, key, window, limit),
+    )
+    db.commit()
+    return cursor.rowcount == 1
 
 
 def generate_csrf_token():

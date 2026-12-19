@@ -11,8 +11,8 @@
 <header class="site-header">
     <nav class="nav container" aria-label="التنقل الرئيسي">
         <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">C</span> Cybera</a>
-        <button class="nav-toggle" type="button" data-nav-toggle aria-label="فتح القائمة">☰</button>
-        <div class="nav-links" data-nav-links>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="فتح القائمة" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+        <div class="nav-links" id="primary-navigation" data-nav-links>
             {% if current_user %}
                 <a href="{{ url_for('scans.dashboard') }}">لوحة التحكم</a>
                 <a href="{{ url_for('scans.scan') }}">فحص بريد</a>
