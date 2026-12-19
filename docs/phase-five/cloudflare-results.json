@@ -1,0 +1,19 @@
+{
+  "pull_request": 5,
+  "head_sha": "65553d4009cd94b4b6b0ecdf8602fcc8ee4155cf",
+  "check": {
+    "name": "Workers Builds: cybera-email-security",
+    "check_run_id": 155729685635,
+    "status": "completed",
+    "conclusion": "failure",
+    "build_id": "b5586a33-c307-4afc-8066-4308ae000088",
+    "annotations_count": 0,
+    "error_text_available": false,
+    "dashboard_http_status": 403,
+    "cloudflare_connector_available": false,
+    "root_cause_available": false,
+    "details_url": "https://dash.cloudflare.com/6f887e0c95093ac94904eb644f793219/workers/services/view/cybera-email-security/production/builds/b5586a33-c307-4afc-8066-4308ae000088"
+  },
+  "settings_changed": false,
+  "deployment_performed": false
+}

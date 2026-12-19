@@ -21,6 +21,10 @@
 
 يتضمن فرع Beta Rate limiter مشتركًا عبر SQLite، ونقطة `/health` للصحة العامة بدون تفاصيل حساسة، وقائمة جوال أكثر إمكانية وصول. راجع [تقرير جاهزية Beta](docs/beta/readiness.md) للخطوات والقيود قبل أي نشر.
 
+## تشخيص Phase 5
+
+تضمن [تقرير Phase 5](docs/phase-five/report.md) نتائج Cloudflare وMistral واختبارات HTTPS/SMTP المحلية وتقييم البيانات المتنوعة والقيود المفتوحة.
+
 ## التشغيل محليًا
 
 ```bash

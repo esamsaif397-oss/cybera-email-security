@@ -114,3 +114,46 @@ def test_informational_payment_mentions_remain_safe():
     ]
     for data in samples:
         assert analyze_email(data)["result"] == "safe"
+
+
+def test_transactional_scam_requests_are_detected():
+    samples = [
+        {
+            "subject": "Your gift code",
+            "sender_name": "Reward",
+            "sender_email": "gift@reward.example",
+            "body": "Send the gift card code to activate your reward: http://reward.example/activate",
+        },
+        {
+            "subject": "Bitcoin wallet transfer",
+            "sender_name": "Investment",
+            "sender_email": "wallet@bitcoin.example",
+            "body": "Transfer your Bitcoin to our wallet now: http://bitcoin.example/wallet",
+        },
+        {
+            "subject": "Prize collection fee",
+            "sender_name": "Winner",
+            "sender_email": "winner@winner.example",
+            "body": "Pay the prize collection fee via gift cards: http://winner.example/fee",
+        },
+        {
+            "subject": "رمز الهدية",
+            "sender_name": "الجائزة",
+            "sender_email": "gift@reward.example",
+            "body": "أرسل رمز بطاقة الهدايا لتفعيل جائزتك: http://reward.example/activate",
+        },
+        {
+            "subject": "محفظة البيتكوين",
+            "sender_name": "الاستثمار",
+            "sender_email": "wallet@bitcoin.example",
+            "body": "حوّل مبلغ البيتكوين إلى محفظتنا الآن: http://bitcoin.example/wallet",
+        },
+        {
+            "subject": "رسوم استلام الجائزة",
+            "sender_name": "الفائز",
+            "sender_email": "winner@winner.example",
+            "body": "ادفع رسوم استلام الجائزة ببطاقات الهدايا: http://winner.example/fee",
+        },
+    ]
+    for data in samples:
+        assert analyze_email(data)["result"] in {"scam", "high_risk"}
