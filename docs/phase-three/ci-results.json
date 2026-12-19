@@ -1,0 +1,26 @@
+{
+  "pull_request": 4,
+  "head_sha": "5fd49efc599ec941397edbbc9e47cd3d896be485",
+  "github_actions": {
+    "name": "test",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 50469276854,
+    "job_id": 155726349090,
+    "tests": "34 passed in 7.70s",
+    "completed_at": "2026-12-19T09:12:15Z",
+    "url": "https://github.com/esamsaif397-oss/cybera-email-security/actions/runs/50469276854"
+  },
+  "cloudflare_workers_builds": {
+    "name": "Workers Builds: cybera-email-security",
+    "status": "completed",
+    "conclusion": "failure",
+    "check_run_id": 155726373333,
+    "build_id": "e5b20465-b36e-45b3-b06b-3cd6dec7fd5b",
+    "duration_seconds": 28,
+    "annotations_count": 0,
+    "dashboard_http_status": 403,
+    "root_cause_available": false,
+    "details_url": "https://dash.cloudflare.com/6f887e0c95093ac94904eb644f793219/workers/services/view/cybera-email-security/production/builds/e5b20465-b36e-45b3-b06b-3cd6dec7fd5b"
+  }
+}

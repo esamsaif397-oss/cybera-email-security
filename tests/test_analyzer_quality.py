@@ -64,3 +64,53 @@ def test_mixed_scam_and_phishing_uses_stronger_category():
         "body": "You are our winner. Claim now at http://prize.top/claim.",
     })
     assert result["result"] == "scam"
+
+
+def test_strong_content_indicators_do_not_fall_through_to_safe():
+    samples = [
+        {
+            "subject": "رمز التحقق المطلوب",
+            "sender_name": "الدعم",
+            "sender_email": "support@otp-check.example",
+            "body": "أدخل رمز التحقق وكلمة المرور لفتح حسابك الآن: http://otp-check.example/verify",
+        },
+        {
+            "subject": "Confirm your bank details",
+            "sender_name": "Bank",
+            "sender_email": "alerts@bank-verify.example",
+            "body": "Verify your national ID and card number immediately: http://bank-verify.example/confirm",
+        },
+        {
+            "subject": "ربح مضمون",
+            "sender_name": "فرصة استثمار",
+            "sender_email": "invest@crypto.example",
+            "body": "حوّل البيتكوين إلى محفظتنا للحصول على أرباح مضمونة: http://crypto.example/invest",
+        },
+        {
+            "subject": "استلم جائزتك المالية",
+            "sender_name": "السحب",
+            "sender_email": "lottery@lottery.example",
+            "body": "فزت بجائزة مالية. ادفع رسوم المعالجة ببطاقات الهدايا: http://lottery.example/claim",
+        },
+    ]
+    for data in samples:
+        assert analyze_email(data)["result"] in {"phishing", "scam", "high_risk"}
+
+
+def test_informational_payment_mentions_remain_safe():
+    samples = [
+        {
+            "subject": "Store update",
+            "sender_name": "Shop",
+            "sender_email": "info@shop.example",
+            "body": "You can buy a gift card at our store during holidays.",
+        },
+        {
+            "subject": "Payment methods",
+            "sender_name": "Bank",
+            "sender_email": "info@bank.example",
+            "body": "We do not accept Western Union payments. Use our official app instead.",
+        },
+    ]
+    for data in samples:
+        assert analyze_email(data)["result"] == "safe"

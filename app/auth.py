@@ -167,6 +167,8 @@ def reset_password(token):
 @bp.post("/verification/resend")
 def resend_verification():
     email = request.form.get("email", "").strip().lower()
+    if not check_rate_limit(f"resend:{request.remote_addr}:{email}", limit=3, window_seconds=60):
+        abort(429)
     user = find_user_by_email(email)
     if user and not user["verified"]:
         deliver_action_email(user, "verify", generic=True)
@@ -191,7 +193,7 @@ def settings():
             return render_template("settings.html", user=g.user), 400
         email_changed = email != g.user["email"]
         db.execute(
-            "UPDATE users SET name = ?, email = ?, verified = ?, verification_token_hash = NULL, session_version = ? WHERE id = ?",
+            "UPDATE users SET name = ?, email = ?, verified = ?, verification_token_hash = NULL, reset_token_hash = NULL, session_version = ? WHERE id = ?",
             (
                 name,
                 email,
