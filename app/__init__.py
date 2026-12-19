@@ -35,6 +35,7 @@ def create_app(test_config=None):
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
         DATABASE=os.environ.get("DATABASE") or os.path.join(app.instance_path, "cybera.sqlite"),
+        DATABASE_URL=os.environ.get("DATABASE_URL"),
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,
         PERMANENT_SESSION_LIFETIME=timedelta(days=7),
         SESSION_COOKIE_HTTPONLY=True,
@@ -55,6 +56,8 @@ def create_app(test_config=None):
         app.config.update(test_config)
     os.makedirs(app.instance_path, exist_ok=True)
     if not app.config["SECRET_KEY"]:
+        if app.config.get("DATABASE_URL"):
+            raise RuntimeError("SECRET_KEY must be set when DATABASE_URL is configured")
         app.config["SECRET_KEY"] = load_or_create_secret(app.instance_path)
     db.init_app(app)
     app.register_blueprint(auth_bp)
