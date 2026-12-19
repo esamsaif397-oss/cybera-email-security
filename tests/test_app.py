@@ -558,3 +558,58 @@ def test_login_rate_limit(app, client):
         "csrf_token": token,
     })
     assert response.status_code == 429
+
+
+def test_resend_verification_rate_limit(app, client):
+    create_user(app, verified=0)
+    for _ in range(3):
+        token = set_csrf(client)
+        response = client.post("/verification/resend", data={
+            "email": "user@example.com",
+            "csrf_token": token,
+        })
+        assert response.status_code == 302
+    token = set_csrf(client)
+    response = client.post("/verification/resend", data={
+        "email": "user@example.com",
+        "csrf_token": token,
+    })
+    assert response.status_code == 429
+
+
+def test_email_change_invalidates_reset_token(app, client):
+    create_user(app)
+    login(client)
+    token = set_csrf(client)
+    assert client.post("/forgot-password", data={
+        "email": "user@example.com",
+        "csrf_token": token,
+    }).status_code == 302
+    reset_url = flash_link(client, "reset_url")
+    token = set_csrf(client)
+    assert client.post("/settings", data={
+        "name": "Updated User",
+        "email": "new@example.com",
+        "csrf_token": token,
+    }).status_code == 302
+    with app.app_context():
+        db = get_db()
+        user = db.execute("SELECT * FROM users WHERE email = ?", ("new@example.com",)).fetchone()
+        assert user["reset_token_hash"] is None
+        db.execute("UPDATE users SET verified = 1 WHERE id = ?", (user["id"],))
+        db.commit()
+    token = set_csrf(client)
+    response = client.post(urlparse(reset_url).path, data={
+        "password": "Newpass123",
+        "confirm_password": "Newpass123",
+        "csrf_token": token,
+    })
+    assert response.status_code == 302
+    assert "/forgot-password" in response.headers["Location"]
+    assert login(client, "new@example.com", "Passw0rd").status_code == 302
+
+
+def test_csv_formula_prefix_with_leading_whitespace():
+    for value in (" =1+1", "\t=1+1", "\r@cmd", "\n+1"):
+        assert csv_safe(value).startswith("'")
+    assert csv_safe("Normal") == "Normal"

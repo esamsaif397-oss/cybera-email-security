@@ -93,7 +93,7 @@ CONTENT_PATTERNS = [
         "تستخدم الرسالة لغة استعجال أو إنذار نهائي لدفع المستخدم للتصرف بسرعة.",
         10,
         "phishing",
-        r"urgent|immediately|final\s+warning|final\s+notice|will\s+be\s+deleted|last\s+chance|فوري|عاجل|آخر\s+إنذار|خلال\s+ساعات|سوف\s+يتم\s+تعليق",
+        r"urgent|immediately|final\s+warning|final\s+notice|will\s+be\s+deleted|last\s+chance|فوري|عاجل|على\s+الفور|فورا|آخر\s+إنذار|خلال\s+ساعات|خلال\s+\d+\s+ساعة|سوف\s+يتم\s+تعليق|سوف\s+يتم\s+حذف\s+حسابك",
     ),
 ]
 
@@ -400,7 +400,8 @@ def analyze_ai_text(text, use_ai=False, api_key=None, model="mistral-small-lates
 
 def classify(indicators, score):
     categories = {item["category"] for item in indicators}
-    if score >= 75 or ("dangerous_attachment" in {item["code"] for item in indicators} and "phishing" in categories and score >= 55):
+    codes = {item["code"] for item in indicators}
+    if score >= 75 or ("dangerous_attachment" in codes and "phishing" in categories and score >= 55):
         return "high_risk", "critical"
     category_scores = {}
     for item in indicators:
@@ -413,6 +414,19 @@ def classify(indicators, score):
         return "phishing", "high"
     if "scam" in categories and score >= 45:
         return "scam", "high"
+    strong_scam = (
+        ("direct_money_request" in codes and score >= 26)
+        or ("investment_scam" in codes and score >= 22)
+        or ("prize_scam" in codes and score >= 24)
+    )
+    strong_phishing = (
+        ("credential_request" in codes and score >= 24)
+        or ("personal_data_request" in codes and score >= 18)
+    )
+    if strong_scam and (not strong_phishing or scam_score >= phishing_score):
+        return "scam", "high" if score >= 45 else "medium"
+    if strong_phishing:
+        return "phishing", "high" if score >= 45 else "medium"
     if score >= 25:
         return "suspicious", "medium"
     return "safe", "low"

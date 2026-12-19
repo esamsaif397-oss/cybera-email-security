@@ -71,6 +71,20 @@ python3 -m venv .venv
 
 يستخدم السكربت 25 رسالة تجريبية وهمية ويعرضTP/TN/FP/FN والدقة ومعدل التصنيف والإيجابيات والسلبيات الكاذبة. النتائج على بيانات مصطنعة صغيرة ولا تُعمم على كل الرسائل.
 
+للتقييم الموسع ذي الـ200 رسالة العربية والإنجليزية ومقاييس كل فئة ومصفوفة الالتباس:
+
+```bash
+.venv/bin/python -m scripts.evaluate_advanced
+```
+
+تُكتب الأدلة إلى `docs/phase-three/`، والتقرير المجمع في [تقرير المرحلة الثالثة](docs/phase-three/report.md). لاختبار المتصفح اختياريًا بعد تثبيت Playwright وChromium:
+
+```bash
+.venv/bin/pip install playwright
+.venv/bin/playwright install chromium
+.venv/bin/python -m scripts.ui_smoke
+```
+
 ## الأمان والخصوصية
 
 - قاعدة بيانات SQLite مع Foreign Keys وPrepared Statements وعزل `user_id` في كل استعلام.

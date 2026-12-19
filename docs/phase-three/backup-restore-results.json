@@ -1,0 +1,14 @@
+{
+  "cli_backup": "passed",
+  "cli_restore": "passed",
+  "backup_bytes": 28672,
+  "restored_bytes": 28672,
+  "login_status": 302,
+  "dashboard_status": 200,
+  "history_status": 200,
+  "report_status": 200,
+  "pdf_status": 200,
+  "pdf_valid_header": true,
+  "user_count": 1,
+  "scan_count": 1
+}

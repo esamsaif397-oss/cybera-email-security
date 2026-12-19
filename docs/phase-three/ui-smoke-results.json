@@ -1,0 +1,208 @@
+[
+  {
+    "view": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/privacy",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/login",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/signup",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/forgot-password",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/does-not-exist",
+        "status": 404,
+        "expected_status": 404,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/dashboard",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/scan",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/scans",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/settings",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/scans/1",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/reset-password/eyJ1aWQiOjEsInB1cnBvc2UiOiJyZXNldCJ9.ayZJ_g.r9RUiLjVuOffwKVBZperuLI2dE4",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      }
+    ],
+    "scan_modes": {
+      "sender": true,
+      "upload": true
+    },
+    "pdf": {
+      "status": 200,
+      "bytes": 20841,
+      "valid_header": true
+    },
+    "mobile_nav_opens": null
+  },
+  {
+    "view": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/privacy",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/login",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/signup",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/forgot-password",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/does-not-exist",
+        "status": 404,
+        "expected_status": 404,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/dashboard",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/scan",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/scans",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/settings",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/scans/1",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "path": "/reset-password/eyJ1aWQiOjEsInB1cnBvc2UiOiJyZXNldCJ9.ayZJ_g.r9RUiLjVuOffwKVBZperuLI2dE4",
+        "status": 200,
+        "expected_status": 200,
+        "horizontal_overflow": false,
+        "javascript_errors": []
+      }
+    ],
+    "scan_modes": {
+      "sender": true,
+      "upload": true
+    },
+    "pdf": {
+      "status": 200,
+      "bytes": 20841,
+      "valid_header": true
+    },
+    "mobile_nav_opens": true
+  }
+]

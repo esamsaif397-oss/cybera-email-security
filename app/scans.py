@@ -45,7 +45,7 @@ def scan_payload(scan):
 
 def csv_safe(value):
     text = str(value or "")
-    if text.startswith(("=", "+", "-", "@")):
+    if text.lstrip(" \t\r\n").startswith(("=", "+", "-", "@")):
         return "'" + text
     return text
 
