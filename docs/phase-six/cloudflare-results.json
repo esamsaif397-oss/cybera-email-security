@@ -1,0 +1,21 @@
+{
+  "pull_request": 6,
+  "head_sha": "26a1bf8ad30db6d0f2700aed31bf8e5e3919d5fe",
+  "check": {
+    "name": "Workers Builds: cybera-email-security",
+    "check_run_id": 155737222322,
+    "status": "completed",
+    "conclusion": "failure",
+    "build_id": "158b7371-fce6-40b3-8723-42010e6a6b22",
+    "annotations_count": 0,
+    "error_text_available": false,
+    "dashboard_http_status": 403,
+    "cloudflare_connector_available": false,
+    "wrangler_cli_available": false,
+    "repository_worker_config_found": false,
+    "root_cause_available": false,
+    "successful_rerun_verified": false
+  },
+  "settings_changed": false,
+  "deployment_performed": false
+}
