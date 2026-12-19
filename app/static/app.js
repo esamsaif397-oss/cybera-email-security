@@ -17,6 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
     modeInputs.forEach((input) => input.addEventListener('change', updateMode));
     updateMode();
 
+    document.querySelectorAll('form[data-loading-form]').forEach((form) => {
+        form.addEventListener('submit', () => {
+            const button = form.querySelector('button[type="submit"]');
+            if (button) {
+                button.disabled = true;
+                button.textContent = 'جارٍ الفحص...';
+            }
+        });
+    });
+
     document.querySelectorAll('form[data-confirm]').forEach((form) => {
         form.addEventListener('submit', (event) => {
             if (!window.confirm(form.dataset.confirm)) {

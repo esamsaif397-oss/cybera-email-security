@@ -2,13 +2,31 @@ import hashlib
 import hmac
 import secrets
 import smtplib
+import time
 from email.message import EmailMessage
 from functools import wraps
+from threading import Lock
 
 from flask import abort, current_app, flash, g, redirect, request, session, url_for
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
 from .db import get_db
+
+
+_RATE_LIMIT_LOCK = Lock()
+
+
+def check_rate_limit(key, limit, window_seconds):
+    now = time.monotonic()
+    limits = current_app.extensions.setdefault("cybera_rate_limits", {})
+    with _RATE_LIMIT_LOCK:
+        entries = [timestamp for timestamp in limits.get(key, []) if now - timestamp < window_seconds]
+        if len(entries) >= limit:
+            limits[key] = entries
+            return False
+        entries.append(now)
+        limits[key] = entries
+        return True
 
 
 def generate_csrf_token():

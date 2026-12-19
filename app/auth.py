@@ -2,11 +2,11 @@ import hmac
 import re
 import sqlite3
 
-from flask import Blueprint, flash, g, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import get_db
-from .security import deliver_action_email, hash_token, login_required, read_token
+from .security import check_rate_limit, deliver_action_email, hash_token, login_required, read_token
 
 
 bp = Blueprint("auth", __name__)
@@ -36,6 +36,8 @@ def signup():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         confirmation = request.form.get("confirm_password", "")
+        if not check_rate_limit(f"signup:{request.remote_addr}:{email}", limit=5, window_seconds=60):
+            abort(429)
         error = None
         if len(name) < 2:
             error = "الاسم الكامل مطلوب."
@@ -88,6 +90,8 @@ def login():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
+        if not check_rate_limit(f"login:{request.remote_addr}:{email}", limit=5, window_seconds=60):
+            abort(429)
         user = find_user_by_email(email)
         if not user or not check_password_hash(user["password_hash"], password):
             flash("البريد أو كلمة المرور غير صحيحة.", "error")
@@ -97,6 +101,7 @@ def login():
             return render_template("login.html", email=email), 403
         session.clear()
         session["user_id"] = user["id"]
+        session["session_version"] = user["session_version"]
         session.permanent = True
         db = get_db()
         db.execute("UPDATE users SET last_login_at = CURRENT_TIMESTAMP WHERE id = ?", (user["id"],))
@@ -116,6 +121,8 @@ def logout():
 def forgot_password():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
+        if not check_rate_limit(f"forgot:{request.remote_addr}:{email}", limit=3, window_seconds=60):
+            abort(429)
         user = find_user_by_email(email)
         if user:
             deliver_action_email(user, "reset", generic=True)
@@ -138,6 +145,8 @@ def reset_password(token):
         flash("رابط الاستعادة غير صالح أو تم استخدامه.", "error")
         return redirect(url_for("auth.forgot_password"))
     if request.method == "POST":
+        if not check_rate_limit(f"reset:{user_id}", limit=5, window_seconds=60):
+            abort(429)
         password = request.form.get("password", "")
         confirmation = request.form.get("confirm_password", "")
         error = password_error(password, confirmation)
@@ -145,7 +154,7 @@ def reset_password(token):
             flash(error, "error")
             return render_template("reset_password.html", token=token), 400
         db.execute(
-            "UPDATE users SET password_hash = ?, reset_token_hash = NULL WHERE id = ?",
+            "UPDATE users SET password_hash = ?, reset_token_hash = NULL, session_version = session_version + 1 WHERE id = ?",
             (generate_password_hash(password), user_id),
         )
         db.commit()
@@ -182,8 +191,14 @@ def settings():
             return render_template("settings.html", user=g.user), 400
         email_changed = email != g.user["email"]
         db.execute(
-            "UPDATE users SET name = ?, email = ?, verified = ?, verification_token_hash = NULL WHERE id = ?",
-            (name, email, 0 if email_changed else g.user["verified"], g.user["id"]),
+            "UPDATE users SET name = ?, email = ?, verified = ?, verification_token_hash = NULL, session_version = ? WHERE id = ?",
+            (
+                name,
+                email,
+                0 if email_changed else g.user["verified"],
+                g.user["session_version"] + 1 if email_changed else g.user["session_version"],
+                g.user["id"],
+            ),
         )
         db.commit()
         if email_changed:

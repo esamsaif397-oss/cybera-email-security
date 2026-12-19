@@ -28,6 +28,10 @@ def load_or_create_secret(instance_path):
 
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
+    app_env = os.environ.get("APP_ENV", "development")
+    secure_cookie = os.environ.get("SESSION_COOKIE_SECURE")
+    if secure_cookie is None:
+        secure_cookie = "1" if app_env == "production" else "0"
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
         DATABASE=os.environ.get("DATABASE") or os.path.join(app.instance_path, "cybera.sqlite"),
@@ -35,8 +39,9 @@ def create_app(test_config=None):
         PERMANENT_SESSION_LIFETIME=timedelta(days=7),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
-        SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
-        APP_ENV=os.environ.get("APP_ENV", "development"),
+        SESSION_COOKIE_SECURE=secure_cookie == "1",
+        APP_ENV=app_env,
+        PREFERRED_URL_SCHEME="https" if app_env == "production" else "http",
         MISTRAL_API_KEY=os.environ.get("MISTRAL_API_KEY"),
         MISTRAL_MODEL=os.environ.get("MISTRAL_MODEL", "mistral-small-latest"),
         SMTP_HOST=os.environ.get("SMTP_HOST"),
@@ -63,6 +68,11 @@ def create_app(test_config=None):
             g.user = db.get_db().execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
             if g.user is None:
                 session.clear()
+                g.user = None
+            elif session.get("session_version") != g.user["session_version"]:
+                session.pop("user_id", None)
+                session.pop("session_version", None)
+                g.user = None
 
     @app.before_request
     def csrf_protect():
@@ -97,5 +107,9 @@ def create_app(test_config=None):
     @app.errorhandler(413)
     def too_large(error):
         return render_template("error.html", code=413, message="حجم الملف أكبر من الحد المسموح 2 ميجابايت."), 413
+
+    @app.errorhandler(429)
+    def too_many_requests(error):
+        return render_template("error.html", code=429, message="محاولات كثيرة. حاول مرة أخرى بعد دقيقة."), 429
 
     return app

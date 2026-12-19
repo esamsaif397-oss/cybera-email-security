@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     last_login_at TEXT,
     verified INTEGER NOT NULL DEFAULT 0,
+    session_version INTEGER NOT NULL DEFAULT 0,
     verification_token_hash TEXT,
     reset_token_hash TEXT
 );
@@ -61,6 +62,9 @@ def close_db(error=None):
 def init_db():
     db = get_db()
     db.executescript(SCHEMA)
+    columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
+    if "session_version" not in columns:
+        db.execute("ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0")
     db.commit()
 
 

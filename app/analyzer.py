@@ -1,7 +1,8 @@
+import html
+import http.client
 import json
 import re
 import ssl
-import urllib.request
 from email import policy
 from email.parser import BytesParser
 from email.utils import parseaddr
@@ -23,6 +24,7 @@ BRAND_DOMAINS = {
 
 SUSPICIOUS_TLDS = {"zip", "mov", "top", "click", "stream", "work", "country", "men", "loan"}
 SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "cutt.ly"}
+MAX_ANALYZED_LINKS = 100
 DANGEROUS_EXTENSIONS = {
     "exe", "scr", "js", "jse", "vbs", "vbe", "bat", "cmd", "com", "jar", "apk",
     "iso", "img", "lnk", "hta", "wsf", "wsh", "ps1", "dll", "docm", "xlsm", "pptm",
@@ -96,7 +98,7 @@ def extract_urls(text):
     matches = re.findall(r"(?:https?://|www\.)[^\s<>\"']+", text, flags=re.IGNORECASE)
     urls = []
     for match in matches:
-        cleaned = match.rstrip(".,;:!?)]}")
+        cleaned = match.rstrip(".,;:!?)]}،؛")
         if cleaned not in urls:
             urls.append(cleaned)
     return urls
@@ -331,15 +333,24 @@ def mistral_ai_analysis(text, api_key, model):
         "messages": [{"role": "user", "content": prompt}],
         "response_format": {"type": "json_object"},
     }).encode("utf-8")
-    request_obj = urllib.request.Request(
-        "https://api.mistral.ai/v1/chat/completions",
-        data=payload,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        method="POST",
+    connection = http.client.HTTPSConnection(
+        "api.mistral.ai",
+        timeout=25,
+        context=ssl.create_default_context(),
     )
-    context = ssl.create_default_context()
-    with urllib.request.urlopen(request_obj, timeout=25, context=context) as response:
+    try:
+        connection.request(
+            "POST",
+            "/v1/chat/completions",
+            body=payload,
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        )
+        response = connection.getresponse()
+        if response.status != 200:
+            raise RuntimeError(f"Mistral API returned status {response.status}")
         result = json.loads(response.read().decode("utf-8"))
+    finally:
+        connection.close()
     content = result["choices"][0]["message"]["content"]
     data = json.loads(content) if isinstance(content, str) else content
     fallback = local_ai_analysis(text)
@@ -396,7 +407,7 @@ def recommendations_for(result, links, dangerous_attachments):
 
 def analyze_email(data, ai_analysis=None):
     sender = analyze_sender(data.get("sender_name", ""), data.get("sender_email", ""), data.get("subject", ""))
-    urls = data.get("links") or extract_urls(data.get("body", ""))
+    urls = (data.get("links") or extract_urls(data.get("body", "")))[:MAX_ANALYZED_LINKS]
     links, link_indicators = analyze_links(urls)
     content = analyze_content(data.get("subject", ""), data.get("body", ""), data.get("attachments", []))
     indicators = sender["indicators"] + link_indicators + content["indicators"]
@@ -447,10 +458,10 @@ def parse_message(data, is_eml):
                 try:
                     html_parts.append(part.get_content())
                 except Exception:
-                    pass
+                    html_parts.append("")
         body = "\n".join(plain_parts)
         if not body and html_parts:
-            body = re.sub(r"<[^>]+>", " ", "\n".join(html_parts))
+            body = html.unescape(re.sub(r"<[^>]+>", " ", "\n".join(html_parts)))
         return {
             "subject": str(message.get("subject", "")),
             "sender_name": sender_name,

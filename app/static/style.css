@@ -70,6 +70,7 @@ button { cursor: pointer; }
 .notice-card h2 { margin-top: 0; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 12px; padding: 11px 18px; background: linear-gradient(135deg, var(--blue), var(--blue-2)); color: white; font-weight: 700; line-height: 1.4; }
 .button:hover { color: white; filter: brightness(1.1); }
+.button:disabled { opacity: .7; cursor: wait; }
 .button-secondary { background: #111e31; border-color: #2b4263; color: var(--sky); }
 .button-secondary:hover { color: #bae6fd; }
 .button-danger { background: #7f1d1d; border-color: #991b1b; }

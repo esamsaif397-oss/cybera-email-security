@@ -95,9 +95,23 @@ def scan():
     if request.method == "POST":
         upload = request.files.get("message_file")
         if upload and upload.filename:
-            is_eml = upload.filename.lower().endswith(".eml")
+            filename = upload.filename.lower()
+            if not filename.endswith((".eml", ".txt")):
+                flash("نوع الملف غير مدعوم. ارفع ملف EML أو TXT فقط.", "error")
+                return render_template("scan.html"), 400
+            is_eml = filename.endswith(".eml")
+            raw = upload.read()
+            if not raw:
+                flash("الملف فارغ. اختر ملف رسالة غير فارغ.", "error")
+                return render_template("scan.html"), 400
+            if len(raw) > current_app.config["MAX_CONTENT_LENGTH"]:
+                flash("حجم الملف أكبر من الحد المسموح 2 ميجابايت.", "error")
+                return render_template("scan.html"), 413
+            if not is_eml and b"\x00" in raw:
+                flash("ملف TXT يحتوي على بيانات ثنائية غير مدعومة.", "error")
+                return render_template("scan.html"), 400
             try:
-                data = parse_message(upload.read(), is_eml)
+                data = parse_message(raw, is_eml)
             except Exception:
                 flash("تعذر قراءة ملف الرسالة. تأكد من صيغة EML أو TXT.", "error")
                 return render_template("scan.html"), 400
@@ -168,17 +182,24 @@ def scan():
 def history():
     query = request.args.get("q", "").strip()
     result = request.args.get("result", "").strip()
-    clauses = ["user_id = ?"]
-    params = [g_user_id()]
-    if query:
-        clauses.append("(subject LIKE ? OR sender_name LIKE ? OR sender_email LIKE ?)")
-        params.extend([f"%{query}%"] * 3)
-    if result in RESULT_LABELS:
-        clauses.append("result = ?")
-        params.append(result)
+    result_filter = result if result in RESULT_LABELS else ""
     rows = get_db().execute(
-        f"SELECT * FROM scans WHERE {' AND '.join(clauses)} ORDER BY id DESC LIMIT 200",
-        params,
+        """
+        SELECT * FROM scans
+        WHERE user_id = ?
+          AND (? = '' OR subject LIKE ? OR sender_name LIKE ? OR sender_email LIKE ?)
+          AND (? = '' OR result = ?)
+        ORDER BY id DESC LIMIT 200
+        """,
+        (
+            g_user_id(),
+            query,
+            f"%{query}%",
+            f"%{query}%",
+            f"%{query}%",
+            result_filter,
+            result_filter,
+        ),
     ).fetchall()
     return render_template(
         "history.html",

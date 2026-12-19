@@ -1,6 +1,6 @@
 import io
 import os
-from xml.sax.saxutils import escape
+from html import escape
 
 import arabic_reshaper
 from bidi.algorithm import get_display

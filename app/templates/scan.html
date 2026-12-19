@@ -2,7 +2,7 @@
 {% block title %}فحص بريد إلكتروني — Cybera{% endblock %}
 {% block content %}
 <div class="page-heading"><div><span class="eyebrow">محرك التحليل</span><h1>فحص رسالة بريد إلكتروني</h1><p class="muted">اختر طريقة الإدخال ثم راجع خيارات الحفظ والذكاء الاصطناعي.</p></div></div>
-<form method="post" enctype="multipart/form-data" class="panel scan-form">
+<form method="post" enctype="multipart/form-data" class="panel scan-form" data-loading-form>
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <div class="mode-tabs" role="tablist" aria-label="طريقة إدخال الرسالة">
         <label><input type="radio" name="input_mode" value="paste" checked> لصق النص</label>
