@@ -24,7 +24,7 @@ def password_error(password, confirmation):
 
 
 def find_user_by_email(email):
-    return get_db().execute("SELECT * FROM users WHERE email = ?", (email.strip().lower(),)).fetchone()
+    return get_db().execute("SELECT * FROM users WHERE LOWER(email) = ?", (email.strip().lower(),)).fetchone()
 
 
 @bp.route("/signup", methods=["GET", "POST"])

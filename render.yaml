@@ -2,7 +2,7 @@ services:
   - type: web
     name: cybera-email-security
     runtime: python
-    plan: 0.5c-512mb
+    plan: free
     numInstances: 1
     buildCommand: pip install -r requirements.txt
     startCommand: "gunicorn --bind 0.0.0.0:10000 wsgi:app"
@@ -16,8 +16,8 @@ services:
         value: production
       - key: SESSION_COOKIE_SECURE
         value: "1"
-      - key: DATABASE
-        value: /opt/render/project/src/instance/cybera.sqlite
+      - key: DATABASE_URL
+        sync: false
       - key: SECRET_KEY
         sync: false
       - key: MISTRAL_API_KEY
@@ -36,7 +36,3 @@ services:
         value: "1"
       - key: MAIL_FROM
         sync: false
-    disk:
-      name: cybera-instance-data
-      mountPath: /opt/render/project/src/instance
-      sizeGB: 1
