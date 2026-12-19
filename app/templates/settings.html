@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}إعدادات الحساب — Cybera{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">حسابك</span><h1>الإعدادات</h1><p class="muted">تعديل البيانات وحذف الحساب.</p></div></div>
+<section class="panel">
+    <h2>بيانات الحساب</h2>
+    <form method="post" class="stack-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>الاسم الكامل<input type="text" name="name" value="{{ user.name }}" required></label>
+        <label>البريد الإلكتروني<input type="email" name="email" value="{{ user.email }}" required dir="ltr"></label>
+        <p class="muted">تغيير البريد يتطلب تفعيلًا جديدًا. آخر تسجيل دخول: {{ user.last_login_at or '—' }} UTC.</p>
+        <button class="button" type="submit">حفظ التغييرات</button>
+    </form>
+</section>
+<section class="panel danger-zone">
+    <h2>حذف الحساب</h2>
+    <p>سيؤدي الحذف إلى إزالة الحساب وجميع عمليات الفحص المرتبطة به نهائيًا.</p>
+    <form method="post" action="{{ url_for('auth.delete_account') }}" data-confirm="هل تريد حذف حسابك وجميع بياناتك نهائيًا؟" class="stack-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>تأكيد كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="button button-danger" type="submit">حذف الحساب نهائيًا</button>
+    </form>
+</section>
+{% endblock %}
