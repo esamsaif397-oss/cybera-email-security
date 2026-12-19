@@ -117,7 +117,17 @@ Evidence: [diverse evaluation report](evaluation/evaluation-report.md) and [dive
 - Local HTTPS and SMTP STARTTLS harness — **passed** as detailed above.
 - Original and diverse evaluator runs — **completed** with the metrics above.
 
-## 6. Resolved versus open issues
+## 6. PR #6 final CI monitoring
+
+- Monitored head: `c2d2e167800548404c428aea9d988a300b1af20c`.
+- GitHub Actions run `50471134243` / job `155732274068` — **success**, with **39 passed in 6.01s**.
+- Bandit — **no issues**; pip-audit for both requirements files — **no known vulnerabilities**; pip check — **no broken requirements found**.
+- Cloudflare Workers Builds check run `155732300094` — **failure** after 29 seconds; build ID `fdaa3b61-3b7a-4481-999d-5091f2d255ab`.
+- Cloudflare returned **zero annotations and no available build logs**; the dashboard returned **HTTP 403**, so the root cause remains unverified.
+- Mistral remains **HTTP 401 `Invalid API Key`**; real inference is not verified and no key was disclosed.
+- This was a documentation-only update. No application code, Cloudflare setting, or PR #5 was changed; no PR was merged and no application was deployed.
+
+## 7. Resolved versus open issues
 
 | Area | Status |
 | --- | --- |
