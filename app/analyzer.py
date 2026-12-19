@@ -45,7 +45,7 @@ CONTENT_PATTERNS = [
         "تطلب الرسالة التحقق من الحساب أو تأكيده أو تجنب تعليقه.",
         16,
         "phishing",
-        r"verify\s+(your\s+)?account|confirm\s+(your\s+)?account|تأكيد\s+حسابك|التحقق\s+من\s+حسابك|تعليق\s+حسابك|suspend(?:ed)?\s+(your\s+)?account",
+        r"verify\s+(your\s+)?account|confirm\s+(your\s+)?account|verify\s+now|click\s+here\s+to\s+verify|تأكيد\s+حسابك|التحقق\s+من\s+حسابك|تعليق\s+حسابك|suspend(?:ed)?\s+(your\s+)?account",
     ),
     (
         "personal_data_request",
@@ -64,12 +64,28 @@ CONTENT_PATTERNS = [
         r"gift\s+card|بطاقة\s+هدايا|western\s+union|ويسترن\s+يونيون|bitcoin|crypto|تحويل\s+مالي|حوّل\s+المبلغ|ارسل\s+المبلغ",
     ),
     (
+        "direct_money_request",
+        "طلب مباشر لتحويل المال",
+        "تطلب الرسالة إرسال أموال أو تحويلها مباشرة إلى المرسل.",
+        26,
+        "scam",
+        r"send(?: me)? (?:money|\$)|wire(?: me)? money|money transfer|تحويل\s+(?:ال)?مال|أرسل\s+(?:لي\s+)?(?:المال|المبلغ)|ارسل\s+(?:لي\s+)?(?:المال|المبلغ)",
+    ),
+    (
+        "investment_scam",
+        "وعد استثماري مضمون",
+        "تستخدم الرسالة وعودًا بأرباح مضمونة أو خالية من المخاطر.",
+        22,
+        "scam",
+        r"guaranteed\s+(?:returns?|profit)|risk[-\s]free\s+returns?|أرباح\s+مضمونة|ربح\s+مضمون",
+    ),
+    (
         "prize_scam",
         "ادعاء جائزة أو مكسب",
         "تستخدم الرسالة ادعاء فوز أو جائزة لجلب التفاعل.",
-        14,
+        24,
         "scam",
-        r"you\s+(?:have\s+)?won|congratulations?.{0,40}prize|فزت|فزت\s+بجائزة|جائزة\s+مالية|سحب\s+جائزة",
+        r"you\s+(?:have\s+)?won|you are our winner|you've been selected|claim now|claim your prize|congratulations?.{0,40}prize|فزت|فزت\s+بجائزة|جائزة\s+مالية|سحب\s+جائزة",
     ),
     (
         "urgency",
@@ -77,7 +93,7 @@ CONTENT_PATTERNS = [
         "تستخدم الرسالة لغة استعجال أو إنذار نهائي لدفع المستخدم للتصرف بسرعة.",
         10,
         "phishing",
-        r"urgent|immediately|final\s+warning|last\s+chance|فوري|عاجل|آخر\s+إنذار|خلال\s+ساعات|سوف\s+يتم\s+تعليق",
+        r"urgent|immediately|final\s+warning|final\s+notice|will\s+be\s+deleted|last\s+chance|فوري|عاجل|آخر\s+إنذار|خلال\s+ساعات|سوف\s+يتم\s+تعليق",
     ),
 ]
 
@@ -138,6 +154,10 @@ def brand_in_text(text):
     return [brand for brand in BRAND_DOMAINS if re.search(rf"(?<![a-z]){re.escape(brand)}(?![a-z])", lowered)]
 
 
+def domain_matches_brand(domain, brand):
+    return any(domain == item or domain.endswith("." + item) for item in BRAND_DOMAINS[brand])
+
+
 def analyze_sender(sender_name, sender_email, subject):
     indicators = []
     _, address = parseaddr(sender_email or "")
@@ -155,8 +175,7 @@ def analyze_sender(sender_name, sender_email, subject):
         indicators.append(indicator("suspicious_tld", "نطاق ذي امتداد متكرر في الرسائل الضارة", "هذا لا يثبت الخطورة، لكنه يستدعي مزيدًا من التحقق.", 7))
     claimed_text = f"{sender_name or ''} {subject or ''}"
     for brand in brand_in_text(claimed_text):
-        official = BRAND_DOMAINS[brand]
-        if domain not in official and not any(domain.endswith("." + item) for item in official):
+        if not domain_matches_brand(domain, brand):
             indicators.append(
                 indicator(
                     "brand_spoof",
@@ -204,7 +223,7 @@ def analyze_links(urls):
             reasons.append("يحتوي على رمز @ في جزء المضيف")
             score += 20
         for brand in brand_in_text(unquote(lowered)):
-            if domain not in BRAND_DOMAINS[brand]:
+            if not domain_matches_brand(domain, brand):
                 reasons.append(f"يذكر اسم {brand} داخل الرابط دون نطاق رسمي")
                 score += 24
         if len(url) > 200:
@@ -230,6 +249,8 @@ def analyze_content(subject, body, attachments):
     indicators = []
     text = f"{subject or ''}\n{body or ''}"
     for code, title, description, score, category, pattern in CONTENT_PATTERNS:
+        if code == "credential_request" and re.search(r"never share|will never ask|do not share|لا تشارك|لن نطلب", text, flags=re.IGNORECASE):
+            continue
         if re.search(pattern, text, flags=re.IGNORECASE):
             indicators.append(indicator(code, title, description, score, category))
     if re.search(r"!!!|؟؟؟|\b[A-Z]{4,}\b", text):
@@ -381,6 +402,13 @@ def classify(indicators, score):
     categories = {item["category"] for item in indicators}
     if score >= 75 or ("dangerous_attachment" in {item["code"] for item in indicators} and "phishing" in categories and score >= 55):
         return "high_risk", "critical"
+    category_scores = {}
+    for item in indicators:
+        category_scores[item["category"]] = category_scores.get(item["category"], 0) + item["score"]
+    phishing_score = category_scores.get("phishing", 0)
+    scam_score = category_scores.get("scam", 0)
+    if "scam" in categories and score >= 45 and scam_score >= phishing_score:
+        return "scam", "high"
     if "phishing" in categories and score >= 45:
         return "phishing", "high"
     if "scam" in categories and score >= 45:

@@ -11,7 +11,7 @@ from app import create_app
 from app.crypto import decrypt_text
 from app.db import get_db
 from app.scans import csv_safe
-from scripts.backup_db import backup_database
+from scripts.backup_db import backup_database, restore_database
 
 
 @pytest.fixture
@@ -495,6 +495,15 @@ def test_sqlite_backup(app, tmp_path):
         connection.close()
     with pytest.raises(FileExistsError):
         backup_database(app.config["DATABASE"], backup)
+    restored = tmp_path / "restored.sqlite"
+    restore_database(backup, restored)
+    connection = sqlite3.connect(restored)
+    try:
+        assert connection.execute("SELECT email FROM users WHERE email = ?", ("user@example.com",)).fetchone() is not None
+    finally:
+        connection.close()
+    with pytest.raises(FileExistsError):
+        restore_database(backup, restored)
 
 
 def test_analyzer_caps_links():
