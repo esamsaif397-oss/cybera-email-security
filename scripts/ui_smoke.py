@@ -1,3 +1,4 @@
+import argparse
 import json
 import secrets
 import tempfile
@@ -139,14 +140,26 @@ def run_view(browser, name, viewport, base_url, reset_path, password):
         page.goto(base_url + "/dashboard", wait_until="networkidle")
         page.click("[data-nav-toggle]")
         results["mobile_nav_opens"] = "open" in (page.get_attribute("[data-nav-links]", "class") or "")
-        require(results["mobile_nav_opens"], "Mobile navigation did not open")
+        results["mobile_nav_aria_expanded"] = page.get_attribute("[data-nav-toggle]", "aria-expanded") == "true"
+        require(results["mobile_nav_opens"] and results["mobile_nav_aria_expanded"], "Mobile navigation did not open accessibly")
+        page.keyboard.press("Escape")
+        results["mobile_nav_escape_closes"] = (
+            "open" not in (page.get_attribute("[data-nav-links]", "class") or "")
+            and page.get_attribute("[data-nav-toggle]", "aria-expanded") == "false"
+        )
+        require(results["mobile_nav_escape_closes"], "Escape did not close mobile navigation")
     else:
         results["mobile_nav_opens"] = None
+        results["mobile_nav_aria_expanded"] = None
+        results["mobile_nav_escape_closes"] = None
     context.close()
     return results
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Run Cybera browser smoke tests")
+    parser.add_argument("--output", default="docs/phase-three/ui-smoke-results.json")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="cybera-ui-") as directory:
         app, reset_path, password = prepare_app(Path(directory) / "ui.sqlite")
         server = make_server("127.0.0.1", 0, app)
@@ -165,7 +178,7 @@ def main():
         finally:
             server.shutdown()
             thread.join(timeout=5)
-        output = Path("docs/phase-three/ui-smoke-results.json")
+        output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({
@@ -173,6 +186,8 @@ def main():
             "page_checks": sum(len(item["pages"]) for item in results),
             "pdf": [item["pdf"] for item in results],
             "mobile_nav_opens": [item["mobile_nav_opens"] for item in results],
+            "mobile_nav_aria_expanded": [item["mobile_nav_aria_expanded"] for item in results],
+            "mobile_nav_escape_closes": [item["mobile_nav_escape_closes"] for item in results],
             "scan_modes": [item["scan_modes"] for item in results],
             "output": str(output),
         }, ensure_ascii=False, indent=2))

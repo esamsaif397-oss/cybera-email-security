@@ -2,7 +2,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.querySelector('[data-nav-toggle]');
     const navLinks = document.querySelector('[data-nav-links]');
     if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        const setNavOpen = (open) => {
+            navLinks.classList.toggle('open', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+        };
+        navToggle.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('open')));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setNavOpen(false);
+        });
     }
 
     const modeInputs = document.querySelectorAll('input[name="input_mode"]');
