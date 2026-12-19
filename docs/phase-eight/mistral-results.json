@@ -1,0 +1,19 @@
+{
+  "key_configured": true,
+  "key_disclosed": false,
+  "model_setting": "mistral-small-latest (default)",
+  "real_inference_verified": false,
+  "models_endpoint": {
+    "status": 401,
+    "detail": "Invalid API Key"
+  },
+  "chat_completion": {
+    "status": "error",
+    "error_type": "RuntimeError",
+    "detail": "Mistral API returned status 401"
+  },
+  "local_fallback": {
+    "status": "passed",
+    "method": "local_heuristics"
+  }
+}

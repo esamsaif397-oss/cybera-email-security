@@ -1,0 +1,52 @@
+{
+  "javascript_errors": [],
+  "security_headers": {
+    "content_security_policy": true,
+    "x_frame_options": "DENY",
+    "x_content_type_options": "nosniff",
+    "referrer_policy": "no-referrer"
+  },
+  "signup": {
+    "status": "passed",
+    "verification_email_received": true
+  },
+  "login": {
+    "status": "passed",
+    "secure_cookie": true,
+    "http_only_cookie": true
+  },
+  "paste_scan": {
+    "status": "passed",
+    "report_path": "/scans/1"
+  },
+  "eml_upload": {
+    "status": "passed",
+    "report_path": "/scans/2"
+  },
+  "history": {
+    "status": "passed",
+    "paste_visible": true,
+    "upload_visible": true
+  },
+  "pdf": {
+    "status": 200,
+    "valid_header": true,
+    "bytes": 22116
+  },
+  "csrf_without_token": 400,
+  "stability": {
+    "requests": 20,
+    "status_counts": {
+      "200": 20
+    }
+  },
+  "production_like_staging": true,
+  "public_production_tested": false,
+  "bind": "127.0.0.1",
+  "external_production_tests": {
+    "https": false,
+    "smtp": false,
+    "public_deployment": false
+  },
+  "secrets_disclosed": false
+}
