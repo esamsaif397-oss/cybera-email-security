@@ -649,3 +649,10 @@ def test_rate_limit_is_shared_across_app_instances(tmp_path):
             "SELECT count FROM rate_limits WHERE key LIKE 'login:%'"
         ).fetchone()
         assert row["count"] == 5
+
+
+def test_health_endpoint_is_public_and_minimal(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
