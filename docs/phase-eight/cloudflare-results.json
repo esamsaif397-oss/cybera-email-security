@@ -1,0 +1,25 @@
+{
+  "repository": "esamsaif397-oss/cybera-email-security",
+  "pull_request": 7,
+  "head_commit": "35956cb9bdcad49953e1f227bde37e8e5af15af7",
+  "check_run": {
+    "id": 155739155804,
+    "name": "Workers Builds: cybera-email-security",
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "build": {
+    "id": "72d874df-22d8-4241-bfa0-293628de1330",
+    "logs_available": false,
+    "annotations_count": 0
+  },
+  "dashboard_details_request": {
+    "status": 403,
+    "error": "Forbidden"
+  },
+  "root_cause_determined": false,
+  "settings_changed": false,
+  "successful_rerun_verified": false,
+  "status": "incomplete",
+  "note": "HTTP 403 is the response from the Cloudflare dashboard details URL. It does not establish the build failure root cause. No Cloudflare settings or integration files were changed."
+}
