@@ -1,0 +1,12 @@
+{
+  "endpoint": "GET https://api.mistral.ai/v1/models",
+  "status": 401,
+  "response": {
+    "detail": "Invalid API Key"
+  },
+  "response_sanitized": true,
+  "api_key_disclosed": false,
+  "diagnosis": "Mistral rejected the configured credential as invalid",
+  "real_inference_verified": false,
+  "recommended_action": "Rotate or provide a valid key through a secure environment; do not paste it in chat"
+}
