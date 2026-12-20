@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}سجل الفحوصات — Cybera{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">أرشيفك الآمن</span><h1>سجل الفحوصات السابقة</h1><p class="muted">ابحث، صفِّ، افتح التقارير أو صدّرها.</p></div><a class="button button-secondary" href="{{ url_for('scans.export_scans') }}">تصدير CSV</a></div>
+<form method="get" class="panel filter-form">
+    <label>بحث<input type="search" name="q" value="{{ query }}" placeholder="المرسل أو عنوان الرسالة"></label>
+    <label>النتيجة<select name="result"><option value="">كل النتائج</option>{% for key, label in result_labels.items() %}<option value="{{ key }}" {% if selected_result == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button class="button" type="submit">تصفية</button>
+</form>
+<section class="panel">
+    {% if scans %}
+        <div class="table-wrap"><table>
+            <thead><tr><th>المرسل</th><th>الموضوع</th><th>النتيجة</th><th>المخاطر</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+            <tbody>{% for item in scans %}<tr>
+                <td>{{ item.sender_name or item.sender_email or '—' }}</td>
+                <td>{{ item.subject or 'بدون عنوان' }}</td>
+                <td><span class="badge badge-{{ item.result }}">{{ result_labels[item.result] }}</span></td>
+                <td>{{ item.risk_score }}/100</td>
+                <td>{{ item.created_at }}</td>
+                <td class="table-actions"><a href="{{ url_for('scans.report', scan_id=item.id) }}">فتح</a><form method="post" action="{{ url_for('scans.delete_scan', scan_id=item.id) }}" data-confirm="هل تريد حذف هذا التقرير؟"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="link-button danger-text" type="submit">حذف</button></form></td>
+            </tr>{% endfor %}</tbody>
+        </table></div>
+    {% else %}
+        <p class="empty-state">لا توجد نتائج مطابقة.</p>
+    {% endif %}
+</section>
+{% if scans %}
+<form method="post" action="{{ url_for('scans.delete_all_scans') }}" data-confirm="هل تريد حذف سجل الفحوصات بالكامل؟ لا يمكن التراجع."><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-danger" type="submit">حذف السجل بالكامل</button></form>
+{% endif %}
+{% endblock %}

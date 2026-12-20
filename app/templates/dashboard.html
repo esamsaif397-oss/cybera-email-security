@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}لوحة التحكم — Cybera{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">نظرة عامة</span><h1>لوحة التحكم</h1><p class="muted">إحصائيات فحوصاتك وآخر التقارير.</p></div>
+    <a class="button" href="{{ url_for('scans.scan') }}">فحص رسالة جديدة</a>
+</div>
+<section class="stats-grid">
+    <article class="stat-card"><span>إجمالي الرسائل</span><strong>{{ total }}</strong></article>
+    <article class="stat-card stat-safe"><span>آمنة نسبيًا</span><strong>{{ counts.safe }}</strong></article>
+    <article class="stat-card stat-suspicious"><span>مشبوهة</span><strong>{{ counts.suspicious }}</strong></article>
+    <article class="stat-card stat-phishing"><span>تصيد إلكتروني</span><strong>{{ counts.phishing }}</strong></article>
+    <article class="stat-card stat-scam"><span>احتيال</span><strong>{{ counts.scam }}</strong></article>
+    <article class="stat-card stat-high"><span>خطر مرتفع</span><strong>{{ counts.high_risk }}</strong></article>
+</section>
+<section class="panel">
+    <div class="panel-heading"><h2>توزيع نتائج الفحص</h2></div>
+    {% set max_count = total if total > 0 else 1 %}
+    <svg class="chart" viewBox="0 0 640 240" role="img" aria-label="رسم بياني لنتائج الفحص">
+        {% for key, label in result_labels.items() %}
+            {% set bar_width = (counts[key] / max_count * 400) %}
+            <text x="625" y="{{ 32 + loop.index0 * 42 }}" text-anchor="end" class="svg-label">{{ label }}</text>
+            <rect x="205" y="{{ 12 + loop.index0 * 42 }}" width="{{ bar_width }}" height="26" rx="7" class="svg-bar svg-{{ key }}"></rect>
+            <text x="190" y="{{ 32 + loop.index0 * 42 }}" text-anchor="end" class="svg-value">{{ counts[key] }}</text>
+        {% endfor %}
+    </svg>
+    <div class="period-grid">
+        <div><h3>هذا الأسبوع</h3><p>{{ weekly.safe + weekly.suspicious + weekly.phishing + weekly.scam + weekly.high_risk }} فحصًا</p></div>
+        <div><h3>آخر 30 يومًا</h3><p>{{ monthly.safe + monthly.suspicious + monthly.phishing + monthly.scam + monthly.high_risk }} فحصًا</p></div>
+    </div>
+</section>
+<section class="panel">
+    <div class="panel-heading"><h2>آخر عمليات الفحص</h2><a href="{{ url_for('scans.history') }}">عرض السجل</a></div>
+    {% if recent %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>المرسل</th><th>الموضوع</th><th>النتيجة</th><th>التاريخ</th><th></th></tr></thead>
+                <tbody>
+                {% for item in recent %}
+                    <tr>
+                        <td>{{ item.sender_name or item.sender_email or '—' }}</td>
+                        <td>{{ item.subject or 'بدون عنوان' }}</td>
+                        <td><span class="badge badge-{{ item.result }}">{{ result_labels[item.result] }}</span></td>
+                        <td>{{ item.created_at }} UTC</td>
+                        <td><a href="{{ url_for('scans.report', scan_id=item.id) }}">التقرير</a></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty-state">لا توجد فحوصات بعد. <a href="{{ url_for('scans.scan') }}">افحص أول رسالة</a>.</p>
+    {% endif %}
+</section>
+{% endblock %}

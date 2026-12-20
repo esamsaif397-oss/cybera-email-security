@@ -1,0 +1,26 @@
+{
+  "https": {
+    "bind": "127.0.0.1",
+    "status": 200,
+    "tls_version": "TLSv1.3",
+    "body": {
+      "status": "ok"
+    },
+    "certificate": "ephemeral self-signed test certificate"
+  },
+  "smtp": {
+    "bind": "127.0.0.1",
+    "accepted_by_application": true,
+    "messages_received": 1,
+    "starttls_tested": true,
+    "starttls_commands": 1,
+    "tls_versions": [
+      "TLSv1.3"
+    ]
+  },
+  "external_production_tests": {
+    "https": false,
+    "smtp": false
+  },
+  "secrets_disclosed": false
+}

@@ -1,0 +1,148 @@
+import hashlib
+import hmac
+import secrets
+import smtplib
+import time
+from email.message import EmailMessage
+from functools import wraps
+
+from flask import abort, current_app, flash, g, redirect, request, session, url_for
+from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
+
+from .db import get_db
+
+
+def check_rate_limit(key, limit, window_seconds):
+    if limit <= 0 or window_seconds <= 0:
+        return False
+    window = int(time.time() / window_seconds)
+    db = get_db()
+    db.execute(
+        "INSERT OR IGNORE INTO rate_limits (key, window, count) VALUES (?, ?, 0)",
+        (key, window),
+    )
+    cursor = db.execute(
+        """
+        UPDATE rate_limits
+        SET count = CASE WHEN window = ? THEN count + 1 ELSE 1 END,
+            window = ?
+        WHERE key = ?
+          AND (window <> ? OR count < ?)
+        """,
+        (window, window, key, window, limit),
+    )
+    db.commit()
+    return cursor.rowcount == 1
+
+
+def generate_csrf_token():
+    if "_csrf_token" not in session:
+        session["_csrf_token"] = secrets.token_urlsafe(32)
+    return session["_csrf_token"]
+
+
+def validate_csrf():
+    if request.method != "POST":
+        return
+    expected = session.get("_csrf_token", "")
+    supplied = request.form.get("csrf_token", "")
+    if not expected or not supplied or not hmac.compare_digest(expected, supplied):
+        abort(400)
+
+
+def hash_token(token):
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def make_token(user_id, purpose):
+    serializer = URLSafeTimedSerializer(current_app.config["SECRET_KEY"], salt=f"cybera-{purpose}")
+    return serializer.dumps({"uid": user_id, "purpose": purpose})
+
+
+def read_token(token, purpose, max_age):
+    serializer = URLSafeTimedSerializer(current_app.config["SECRET_KEY"], salt=f"cybera-{purpose}")
+    try:
+        data = serializer.loads(token, max_age=max_age)
+    except (BadSignature, SignatureExpired):
+        return None
+    if data.get("purpose") != purpose or not isinstance(data.get("uid"), int):
+        return None
+    return data["uid"]
+
+
+def send_email(recipient, subject, text_body):
+    host = current_app.config.get("SMTP_HOST")
+    if not host:
+        return False
+    message = EmailMessage()
+    message["From"] = current_app.config.get("MAIL_FROM", "Cybera <no-reply@cybera.local>")
+    message["To"] = recipient
+    message["Subject"] = subject
+    message.set_content(text_body)
+    port = int(current_app.config.get("SMTP_PORT", 587))
+    username = current_app.config.get("SMTP_USERNAME")
+    password = current_app.config.get("SMTP_PASSWORD")
+    try:
+        with smtplib.SMTP(host, port, timeout=15) as smtp:
+            if current_app.config.get("SMTP_USE_TLS", True):
+                smtp.starttls()
+            if username and password:
+                smtp.login(username, password)
+            smtp.send_message(message)
+    except (OSError, smtplib.SMTPException):
+        current_app.logger.exception("Email delivery failed")
+        return False
+    return True
+
+
+def deliver_action_email(user, purpose, generic=False):
+    if purpose == "verify":
+        token = make_token(user["id"], "verify")
+        link = url_for("auth.verify_email", token=token, _external=True)
+        subject = "تفعيل حساب Cybera Email Security AI"
+        link_category = "verification_url"
+        max_age = 86400
+    else:
+        token = make_token(user["id"], "reset")
+        link = url_for("auth.reset_password", token=token, _external=True)
+        subject = "استعادة كلمة مرور Cybera"
+        link_category = "reset_url"
+        max_age = 3600
+    db = get_db()
+    if purpose == "verify":
+        db.execute("UPDATE users SET verification_token_hash = ? WHERE id = ?", (hash_token(token), user["id"]))
+    else:
+        db.execute("UPDATE users SET reset_token_hash = ? WHERE id = ?", (hash_token(token), user["id"]))
+    db.commit()
+    text_body = f"افتح الرابط التالي لإكمال العملية: {link}\nصالح لمدة {max_age // 60} دقيقة."
+    if generic and current_app.config.get("APP_ENV") == "production":
+        send_email(user["email"], subject, text_body)
+        flash("إذا كان الحساب موجودًا وغير مفعّل، فسيصلك رابط إكمال العملية.", "info")
+        return
+    if send_email(user["email"], subject, text_body):
+        flash("تم إرسال الرابط إلى بريدك الإلكتروني.", "success")
+    elif current_app.config.get("APP_ENV") != "production":
+        flash(link, link_category)
+    else:
+        flash("تعذر إرسال البريد. تحقق من إعدادات SMTP ثم حاول مرة أخرى.", "error")
+
+
+def login_required(view):
+    @wraps(view)
+    def wrapped_view(**kwargs):
+        if g.get("user") is None:
+            return redirect(url_for("auth.login"))
+        return view(**kwargs)
+
+    return wrapped_view
+
+
+def security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+        "connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    )
+    return response
