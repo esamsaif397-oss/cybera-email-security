@@ -54,6 +54,7 @@ python3 -m venv .venv
 | `SECRET_KEY` | مفتاح جلسات والتوقيعات؛ في التطوير يولد التطبيق مفتاحًا محليًا في `instance/secret_key`. |
 | `DATABASE` | مسار SQLite؛ الافتراضي `instance/cybera.sqlite` عند عدم تعيين `DATABASE_URL`. |
 | `DATABASE_URL` | رابط PostgreSQL؛ عند تعيينه يستخدم التطبيق PostgreSQL بدل SQLite. |
+| `REQUIRE_POSTGRES` | عند تعيينه `1` يمنع fallback إلى SQLite ويطلب `DATABASE_URL` عند تشغيل التطبيق. |
 | `APP_ENV` | `development` أو `production`. |
 | `SESSION_COOKIE_SECURE` | الافتراضي `1` في `APP_ENV=production` و`0` في التطوير؛ اجعلها `1` عند HTTPS. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | إعداد إرسال تفعيل الحساب واستعادة كلمة المرور. |
@@ -64,7 +65,7 @@ python3 -m venv .venv
 
 ## PostgreSQL وRender Free
 
-يمكن تشغيل التطبيق على SQLite محليًا أو PostgreSQL عبر `DATABASE_URL`. في Render Free لا تتوفر Persistent Disk، لذلك يجب تعيين `DATABASE_URL` و`SECRET_KEY` كمتغيرات بيئة سرية؛ لا تعتمد على ملفات `instance` لاستمرار بيانات المستخدمين أو الجلسات. تتوقف خدمات Render Free بعد فترة عدم نشاط، وقد تتوقف عند تجاوز حدود الاستخدام إذا لم تُضف وسيلة دفع.
+يمكن تشغيل التطبيق على SQLite محليًا أو PostgreSQL عبر `DATABASE_URL`. في Render Free لا تتوفر Persistent Disk، لذلك يجب تعيين `DATABASE_URL` و`SECRET_KEY` كمتغيرات بيئة سرية؛ لا تعتمد على ملفات `instance` لاستمرار بيانات المستخدمين أو الجلسات. يضبط Blueprint متغير `REQUIRE_POSTGRES=1` لمنع fallback إلى SQLite إذا غاب `DATABASE_URL`. تتوقف خدمات Render Free بعد فترة عدم نشاط، وقد تتوقف عند تجاوز حدود الاستخدام إذا لم تُضف وسيلة دفع.
 
 قبل الترحيل، أنشئ قاعدة PostgreSQL فارغة في بيئة مجانية ضمن حدودها، واحتفظ بنسخة احتياطية من SQLite. لا تُنشئ موارد مدفوعة أو تضف بطاقة. بعد تعيين `DATABASE_URL` في مخزن Secrets آمن، نفّذ:
 

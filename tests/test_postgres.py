@@ -174,8 +174,19 @@ def test_render_free_uses_external_database_without_disk():
     assert "disk" not in service
     env = {item["key"]: item for item in service["envVars"]}
     assert env["DATABASE_URL"] == {"key": "DATABASE_URL", "sync": False}
+    assert env["REQUIRE_POSTGRES"] == {"key": "REQUIRE_POSTGRES", "value": "1"}
     assert env["SECRET_KEY"]["sync"] is False
     assert "DATABASE" not in env
+
+
+def test_postgres_required_without_database_url():
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        create_app({
+            "TESTING": True,
+            "SECRET_KEY": "test-secret",
+            "REQUIRE_POSTGRES": True,
+            "APP_ENV": "production",
+        })
 
 
 def test_postgres_requires_an_explicit_secret_key():

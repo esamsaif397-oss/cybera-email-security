@@ -36,6 +36,7 @@ def create_app(test_config=None):
         SECRET_KEY=os.environ.get("SECRET_KEY"),
         DATABASE=os.environ.get("DATABASE") or os.path.join(app.instance_path, "cybera.sqlite"),
         DATABASE_URL=os.environ.get("DATABASE_URL"),
+        REQUIRE_POSTGRES=os.environ.get("REQUIRE_POSTGRES", "0") == "1",
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,
         PERMANENT_SESSION_LIFETIME=timedelta(days=7),
         SESSION_COOKIE_HTTPONLY=True,
@@ -54,6 +55,8 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
+    if app.config["REQUIRE_POSTGRES"] and not app.config.get("DATABASE_URL"):
+        raise RuntimeError("DATABASE_URL is required when REQUIRE_POSTGRES is enabled")
     os.makedirs(app.instance_path, exist_ok=True)
     if not app.config["SECRET_KEY"]:
         if app.config.get("DATABASE_URL"):
