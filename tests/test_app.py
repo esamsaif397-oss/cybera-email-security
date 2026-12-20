@@ -4,6 +4,7 @@ import sqlite3
 from urllib.parse import urlparse
 
 import pytest
+from flask import get_flashed_messages
 from werkzeug.security import generate_password_hash
 
 import app.analyzer as analyzer
@@ -11,6 +12,7 @@ from app import create_app
 from app.crypto import decrypt_text
 from app.db import get_db
 from app.scans import csv_safe
+from app.security import action_url, deliver_action_email
 from scripts.backup_db import backup_database, restore_database
 
 
@@ -185,6 +187,39 @@ def test_password_reset(app, client):
     assert response.status_code == 302
     assert login(client, password="Passw0rd").status_code == 400
     assert login(client, password="Newpass123").status_code == 302
+
+
+def test_production_recovery_responses_hide_account_status(tmp_path):
+    production_app = create_app({
+        "TESTING": True,
+        "SECRET_KEY": "production-recovery-test-secret",
+        "DATABASE": str(tmp_path / "production-recovery.sqlite"),
+        "APP_ENV": "production",
+        "SMTP_HOST": None,
+    })
+    create_user(production_app, email="known-reset@example.com", verified=1)
+    create_user(production_app, email="unverified@example.com", verified=0)
+    create_user(production_app, email="verified@example.com", verified=1)
+
+    def post_and_flash(path, email):
+        client = production_app.test_client()
+        with client.session_transaction() as session:
+            session["_csrf_token"] = "test-csrf"
+        response = client.post(path, data={"email": email, "csrf_token": "test-csrf"})
+        assert response.status_code == 302
+        with client.session_transaction() as session:
+            return session.get("_flashes", [])
+
+    reset_known = post_and_flash("/forgot-password", "known-reset@example.com")
+    reset_missing = post_and_flash("/forgot-password", "missing-reset@example.com")
+    assert reset_known == reset_missing
+    assert reset_known == [("info", "إذا كان الحساب موجودًا، فسيصلك رابط استعادة كلمة المرور.")]
+
+    unverified = post_and_flash("/verification/resend", "unverified@example.com")
+    verified = post_and_flash("/verification/resend", "verified@example.com")
+    missing = post_and_flash("/verification/resend", "missing-verify@example.com")
+    assert unverified == verified == missing
+    assert unverified == [("info", "إذا كان الحساب موجودًا وغير مفعّل، فسيصلك رابط جديد.")]
 
 
 def test_delete_account_cascades_scans(app, client):
@@ -438,6 +473,39 @@ def test_production_security_defaults(tmp_path, monkeypatch):
     response = app.test_client().get("/")
     assert response.headers["X-Frame-Options"] == "DENY"
     assert "default-src 'self'" in response.headers["Content-Security-Policy"]
+
+
+def test_factory_production_defaults_follow_test_config(tmp_path):
+    app = create_app({
+        "TESTING": True,
+        "SECRET_KEY": "factory-production-test-secret",
+        "DATABASE": str(tmp_path / "factory-production.sqlite"),
+        "APP_ENV": "production",
+    })
+    assert app.config["SESSION_COOKIE_SECURE"] is True
+    assert app.config["PREFERRED_URL_SCHEME"] == "https"
+
+
+def test_action_urls_reject_untrusted_hosts(app):
+    with app.test_request_context("/forgot-password", headers={"Host": "attacker.example"}):
+        with pytest.raises(RuntimeError, match="PUBLIC_BASE_URL"):
+            action_url("auth.reset_password", token="token")
+    app.config["PUBLIC_BASE_URL"] = "https://cybera.example"
+    with app.test_request_context("/forgot-password", headers={"Host": "attacker.example"}):
+        assert action_url("auth.reset_password", token="token") == "https://cybera.example/reset-password/token"
+
+
+def test_generic_action_email_hides_untrusted_host_failure(app):
+    create_user(app)
+    with app.app_context():
+        user = get_db().execute("SELECT * FROM users WHERE email = ?", ("user@example.com",)).fetchone()
+    app.config["APP_ENV"] = "production"
+    for host in ("attacker.example", "localhost:invalid"):
+        with app.test_request_context("/forgot-password", method="POST", headers={"Host": host}):
+            deliver_action_email(user, "reset", generic=True)
+            assert get_flashed_messages(with_categories=True) == [
+                ("info", "إذا كان الحساب موجودًا، فسيصلك رابط استعادة كلمة المرور.")
+            ]
 
 
 def test_ai_fallback_and_mocked_mistral(monkeypatch):

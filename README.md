@@ -56,6 +56,7 @@ python3 -m venv .venv
 | `DATABASE_URL` | رابط PostgreSQL؛ عند تعيينه يستخدم التطبيق PostgreSQL بدل SQLite. |
 | `REQUIRE_POSTGRES` | عند تعيينه `1` يمنع fallback إلى SQLite ويطلب `DATABASE_URL` عند تشغيل التطبيق. |
 | `APP_ENV` | `development` أو `production`. |
+| `PUBLIC_BASE_URL` | الرابط العام للتطبيق مثل `https://example.com`؛ يُستخدم في روابط تفعيل الحساب واستعادة كلمة المرور. في Render يُشتق تلقائيًا من `RENDER_EXTERNAL_HOSTNAME`، ويمكن تجاوزه صراحةً. |
 | `SESSION_COOKIE_SECURE` | الافتراضي `1` في `APP_ENV=production` و`0` في التطوير؛ اجعلها `1` عند HTTPS. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | إعداد إرسال تفعيل الحساب واستعادة كلمة المرور. |
 | `SMTP_USE_TLS` | `1` أو `0`. |

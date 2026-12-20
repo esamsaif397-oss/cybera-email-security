@@ -5,6 +5,7 @@ import smtplib
 import time
 from email.message import EmailMessage
 from functools import wraps
+from urllib.parse import urlparse
 
 from flask import abort, current_app, flash, g, redirect, request, session, url_for
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
@@ -95,19 +96,47 @@ def send_email(recipient, subject, text_body):
     return True
 
 
+def action_url(endpoint, **values):
+    base_url = current_app.config.get("PUBLIC_BASE_URL")
+    if base_url:
+        parsed = urlparse(base_url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.query or parsed.fragment:
+            raise RuntimeError("PUBLIC_BASE_URL must be a valid HTTP(S) base URL")
+        return base_url.rstrip("/") + url_for(endpoint, **values)
+    try:
+        hostname = urlparse(f"//{request.host}").hostname
+    except ValueError:
+        hostname = None
+    if hostname not in {"localhost", "127.0.0.1", "::1"}:
+        raise RuntimeError("PUBLIC_BASE_URL must be configured for action email links")
+    return url_for(endpoint, _external=True, **values)
+
+
+def generic_action_message(purpose):
+    if purpose == "reset":
+        return "إذا كان الحساب موجودًا، فسيصلك رابط استعادة كلمة المرور."
+    return "إذا كان الحساب موجودًا وغير مفعّل، فسيصلك رابط جديد."
+
+
 def deliver_action_email(user, purpose, generic=False):
     if purpose == "verify":
-        token = make_token(user["id"], "verify")
-        link = url_for("auth.verify_email", token=token, _external=True)
+        endpoint = "auth.verify_email"
         subject = "تفعيل حساب Cybera Email Security AI"
         link_category = "verification_url"
         max_age = 86400
     else:
-        token = make_token(user["id"], "reset")
-        link = url_for("auth.reset_password", token=token, _external=True)
+        endpoint = "auth.reset_password"
         subject = "استعادة كلمة مرور Cybera"
         link_category = "reset_url"
         max_age = 3600
+    token = make_token(user["id"], purpose)
+    try:
+        link = action_url(endpoint, token=token)
+    except (RuntimeError, ValueError):
+        if generic and current_app.config.get("APP_ENV") == "production":
+            flash(generic_action_message(purpose), "info")
+            return
+        raise
     db = get_db()
     if purpose == "verify":
         db.execute("UPDATE users SET verification_token_hash = ? WHERE id = ?", (hash_token(token), user["id"]))
@@ -117,7 +146,7 @@ def deliver_action_email(user, purpose, generic=False):
     text_body = f"افتح الرابط التالي لإكمال العملية: {link}\nصالح لمدة {max_age // 60} دقيقة."
     if generic and current_app.config.get("APP_ENV") == "production":
         send_email(user["email"], subject, text_body)
-        flash("إذا كان الحساب موجودًا وغير مفعّل، فسيصلك رابط إكمال العملية.", "info")
+        flash(generic_action_message(purpose), "info")
         return
     if send_email(user["email"], subject, text_body):
         flash("تم إرسال الرابط إلى بريدك الإلكتروني.", "success")

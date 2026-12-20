@@ -29,9 +29,14 @@ def load_or_create_secret(instance_path):
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
     app_env = os.environ.get("APP_ENV", "development")
+    if test_config and "APP_ENV" in test_config:
+        app_env = test_config["APP_ENV"]
     secure_cookie = os.environ.get("SESSION_COOKIE_SECURE")
     if secure_cookie is None:
         secure_cookie = "1" if app_env == "production" else "0"
+    public_base_url = os.environ.get("PUBLIC_BASE_URL")
+    if not public_base_url and os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+        public_base_url = f"https://{os.environ['RENDER_EXTERNAL_HOSTNAME']}"
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
         DATABASE=os.environ.get("DATABASE") or os.path.join(app.instance_path, "cybera.sqlite"),
@@ -44,6 +49,7 @@ def create_app(test_config=None):
         SESSION_COOKIE_SECURE=secure_cookie == "1",
         APP_ENV=app_env,
         PREFERRED_URL_SCHEME="https" if app_env == "production" else "http",
+        PUBLIC_BASE_URL=public_base_url,
         MISTRAL_API_KEY=os.environ.get("MISTRAL_API_KEY"),
         MISTRAL_MODEL=os.environ.get("MISTRAL_MODEL", "mistral-small-latest"),
         SMTP_HOST=os.environ.get("SMTP_HOST"),

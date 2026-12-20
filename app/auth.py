@@ -6,7 +6,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import get_db
-from .security import check_rate_limit, deliver_action_email, hash_token, login_required, read_token
+from .security import check_rate_limit, deliver_action_email, generic_action_message, hash_token, login_required, read_token
 
 
 bp = Blueprint("auth", __name__)
@@ -127,7 +127,7 @@ def forgot_password():
         if user:
             deliver_action_email(user, "reset", generic=True)
         else:
-            flash("إذا كان الحساب موجودًا، فسيصلك رابط استعادة كلمة المرور.", "info")
+            flash(generic_action_message("reset"), "info")
         return redirect(url_for("auth.login"))
     return render_template("forgot_password.html")
 
@@ -173,7 +173,7 @@ def resend_verification():
     if user and not user["verified"]:
         deliver_action_email(user, "verify", generic=True)
     else:
-        flash("إذا كان الحساب موجودًا وغير مفعّل، فسيصلك رابط جديد.", "info")
+        flash(generic_action_message("verify"), "info")
     return redirect(url_for("auth.login"))
 
 
