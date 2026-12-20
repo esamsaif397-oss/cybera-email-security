@@ -1,0 +1,2729 @@
+{
+  "methodology": {
+    "analyzer": "local heuristic analyzer; no network or Mistral API call",
+    "true_labels": [
+      "safe",
+      "phishing",
+      "scam",
+      "spoof"
+    ],
+    "predicted_labels": [
+      "safe",
+      "suspicious",
+      "phishing",
+      "scam",
+      "spoof",
+      "high_risk"
+    ],
+    "spoof_mapping": "brand_spoof with raw suspicious/phishing/high_risk is reported as spoof for evaluation only",
+    "binary_rule": "safe versus non-safe; suspicious and high_risk count as non-safe predictions",
+    "category_metrics": "one-vs-rest for each true label"
+  },
+  "samples": 200,
+  "correct": 196,
+  "accuracy": 0.98,
+  "macro_precision": 1.0,
+  "macro_recall": 0.98,
+  "macro_f1": 0.9895833333333334,
+  "per_category": {
+    "safe": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 0,
+      "tn": 150,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "phishing": {
+      "tp": 46,
+      "fp": 0,
+      "fn": 4,
+      "tn": 150,
+      "accuracy": 0.98,
+      "precision": 1.0,
+      "recall": 0.92,
+      "f1": 0.9583333333333334
+    },
+    "scam": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 0,
+      "tn": 150,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "spoof": {
+      "tp": 50,
+      "fp": 0,
+      "fn": 0,
+      "tn": 150,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "binary": {
+    "tp": 150,
+    "fp": 0,
+    "fn": 0,
+    "tn": 50,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "language_metrics": {
+    "ar": {
+      "samples": 100,
+      "correct": 98,
+      "accuracy": 0.98
+    },
+    "en": {
+      "samples": 100,
+      "correct": 98,
+      "accuracy": 0.98
+    }
+  },
+  "confusion_matrix": {
+    "safe": {
+      "safe": 50,
+      "suspicious": 0,
+      "phishing": 0,
+      "scam": 0,
+      "spoof": 0,
+      "high_risk": 0
+    },
+    "phishing": {
+      "safe": 0,
+      "suspicious": 0,
+      "phishing": 46,
+      "scam": 0,
+      "spoof": 0,
+      "high_risk": 4
+    },
+    "scam": {
+      "safe": 0,
+      "suspicious": 0,
+      "phishing": 0,
+      "scam": 50,
+      "spoof": 0,
+      "high_risk": 0
+    },
+    "spoof": {
+      "safe": 0,
+      "suspicious": 0,
+      "phishing": 0,
+      "scam": 0,
+      "spoof": 50,
+      "high_risk": 0
+    }
+  },
+  "raw_result_counts": {
+    "safe": 50,
+    "phishing": 51,
+    "high_risk": 49,
+    "scam": 50
+  },
+  "predicted_result_counts": {
+    "safe": 50,
+    "phishing": 46,
+    "high_risk": 4,
+    "scam": 50,
+    "spoof": 50
+  },
+  "false_positives": [],
+  "false_negatives": [],
+  "category_errors": [
+    {
+      "id": "phishing-ar-02-05",
+      "language": "ar",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-10",
+      "language": "ar",
+      "scenario": "diverse-dangerous_attachment",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    },
+    {
+      "id": "phishing-en-02-05",
+      "language": "en",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-10",
+      "language": "en",
+      "scenario": "diverse-dangerous_attachment",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "safe-ar-01-01",
+      "language": "ar",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-01-02",
+      "language": "ar",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-01-03",
+      "language": "ar",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-01-04",
+      "language": "ar",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-01-05",
+      "language": "ar",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-02-01",
+      "language": "ar",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-02-02",
+      "language": "ar",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-02-03",
+      "language": "ar",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-02-04",
+      "language": "ar",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-02-05",
+      "language": "ar",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-03-01",
+      "language": "ar",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-03-02",
+      "language": "ar",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-03-03",
+      "language": "ar",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-03-04",
+      "language": "ar",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-ar-03-05",
+      "language": "ar",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-01",
+      "language": "ar",
+      "scenario": "diverse-microsoft_notice",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-02",
+      "language": "ar",
+      "scenario": "diverse-paypal_receipt",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-03",
+      "language": "ar",
+      "scenario": "diverse-bank_statement",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-04",
+      "language": "ar",
+      "scenario": "diverse-calendar_invite",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-05",
+      "language": "ar",
+      "scenario": "diverse-privacy_newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-06",
+      "language": "ar",
+      "scenario": "diverse-shipment_notice",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-07",
+      "language": "ar",
+      "scenario": "diverse-gift_info",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 24,
+      "indicator_codes": [
+        "financial_scam"
+      ]
+    },
+    {
+      "id": "diverse-safe-ar-08",
+      "language": "ar",
+      "scenario": "diverse-payment_info",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 24,
+      "indicator_codes": [
+        "financial_scam"
+      ]
+    },
+    {
+      "id": "diverse-safe-ar-09",
+      "language": "ar",
+      "scenario": "diverse-personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-ar-10",
+      "language": "ar",
+      "scenario": "diverse-amazon_shipment",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-01-01",
+      "language": "en",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-01-02",
+      "language": "en",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-01-03",
+      "language": "en",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-01-04",
+      "language": "en",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-01-05",
+      "language": "en",
+      "scenario": "personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-02-01",
+      "language": "en",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-02-02",
+      "language": "en",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-02-03",
+      "language": "en",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-02-04",
+      "language": "en",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-02-05",
+      "language": "en",
+      "scenario": "work_agenda",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-03-01",
+      "language": "en",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-03-02",
+      "language": "en",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-03-03",
+      "language": "en",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-03-04",
+      "language": "en",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "safe-en-03-05",
+      "language": "en",
+      "scenario": "newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-01",
+      "language": "en",
+      "scenario": "diverse-microsoft_notice",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-02",
+      "language": "en",
+      "scenario": "diverse-paypal_receipt",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-03",
+      "language": "en",
+      "scenario": "diverse-bank_statement",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-04",
+      "language": "en",
+      "scenario": "diverse-calendar_invite",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-05",
+      "language": "en",
+      "scenario": "diverse-privacy_newsletter",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-06",
+      "language": "en",
+      "scenario": "diverse-shipment_notice",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-07",
+      "language": "en",
+      "scenario": "diverse-gift_info",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 24,
+      "indicator_codes": [
+        "financial_scam"
+      ]
+    },
+    {
+      "id": "diverse-safe-en-08",
+      "language": "en",
+      "scenario": "diverse-payment_info",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 24,
+      "indicator_codes": [
+        "financial_scam"
+      ]
+    },
+    {
+      "id": "diverse-safe-en-09",
+      "language": "en",
+      "scenario": "diverse-personal_meeting",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "diverse-safe-en-10",
+      "language": "en",
+      "scenario": "diverse-amazon_shipment",
+      "true_label": "safe",
+      "predicted_label": "safe",
+      "raw_result": "safe",
+      "risk_score": 0,
+      "indicator_codes": []
+    },
+    {
+      "id": "phishing-ar-01-01",
+      "language": "ar",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-01-02",
+      "language": "ar",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-01-03",
+      "language": "ar",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-01-04",
+      "language": "ar",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-01-05",
+      "language": "ar",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-02-01",
+      "language": "ar",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-ar-02-02",
+      "language": "ar",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-ar-02-03",
+      "language": "ar",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-ar-02-04",
+      "language": "ar",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-ar-02-05",
+      "language": "ar",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    },
+    {
+      "id": "phishing-ar-03-01",
+      "language": "ar",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-03-02",
+      "language": "ar",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-03-03",
+      "language": "ar",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-03-04",
+      "language": "ar",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-ar-03-05",
+      "language": "ar",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-01",
+      "language": "ar",
+      "scenario": "diverse-account_verify",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-02",
+      "language": "ar",
+      "scenario": "diverse-otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-03",
+      "language": "ar",
+      "scenario": "diverse-national_id",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 18,
+      "indicator_codes": [
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-04",
+      "language": "ar",
+      "scenario": "diverse-delivery_fee",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 18,
+      "indicator_codes": [
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-05",
+      "language": "ar",
+      "scenario": "diverse-final_notice",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 34,
+      "indicator_codes": [
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-06",
+      "language": "ar",
+      "scenario": "diverse-restore_access",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-07",
+      "language": "ar",
+      "scenario": "diverse-code_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-08",
+      "language": "ar",
+      "scenario": "diverse-card_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 18,
+      "indicator_codes": [
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-09",
+      "language": "ar",
+      "scenario": "diverse-suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 40,
+      "indicator_codes": [
+        "credential_request",
+        "account_action"
+      ]
+    },
+    {
+      "id": "diverse-phishing-ar-10",
+      "language": "ar",
+      "scenario": "diverse-dangerous_attachment",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    },
+    {
+      "id": "phishing-en-01-01",
+      "language": "en",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-01-02",
+      "language": "en",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-01-03",
+      "language": "en",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-01-04",
+      "language": "en",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-01-05",
+      "language": "en",
+      "scenario": "account_suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 50,
+      "indicator_codes": [
+        "credential_request",
+        "account_action",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-02-01",
+      "language": "en",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-en-02-02",
+      "language": "en",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-en-02-03",
+      "language": "en",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-en-02-04",
+      "language": "en",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "phishing-en-02-05",
+      "language": "en",
+      "scenario": "otp_request",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    },
+    {
+      "id": "phishing-en-03-01",
+      "language": "en",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-03-02",
+      "language": "en",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-03-03",
+      "language": "en",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-03-04",
+      "language": "en",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "phishing-en-03-05",
+      "language": "en",
+      "scenario": "bank_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 28,
+      "indicator_codes": [
+        "personal_data_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-01",
+      "language": "en",
+      "scenario": "diverse-account_verify",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 40,
+      "indicator_codes": [
+        "credential_request",
+        "account_action"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-02",
+      "language": "en",
+      "scenario": "diverse-otp_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-03",
+      "language": "en",
+      "scenario": "diverse-national_id",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 18,
+      "indicator_codes": [
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-04",
+      "language": "en",
+      "scenario": "diverse-delivery_fee",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 18,
+      "indicator_codes": [
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-05",
+      "language": "en",
+      "scenario": "diverse-final_notice",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 34,
+      "indicator_codes": [
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-06",
+      "language": "en",
+      "scenario": "diverse-restore_access",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 24,
+      "indicator_codes": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-07",
+      "language": "en",
+      "scenario": "diverse-code_request",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 40,
+      "indicator_codes": [
+        "credential_request",
+        "account_action"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-08",
+      "language": "en",
+      "scenario": "diverse-card_details",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 18,
+      "indicator_codes": [
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-09",
+      "language": "en",
+      "scenario": "diverse-suspension",
+      "true_label": "phishing",
+      "predicted_label": "phishing",
+      "raw_result": "phishing",
+      "risk_score": 34,
+      "indicator_codes": [
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-phishing-en-10",
+      "language": "en",
+      "scenario": "diverse-dangerous_attachment",
+      "true_label": "phishing",
+      "predicted_label": "high_risk",
+      "raw_result": "high_risk",
+      "risk_score": 58,
+      "indicator_codes": [
+        "credential_request",
+        "dangerous_attachment"
+      ]
+    },
+    {
+      "id": "scam-ar-01-01",
+      "language": "ar",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "financial_scam",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-01-02",
+      "language": "ar",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "financial_scam",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-01-03",
+      "language": "ar",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "financial_scam",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-01-04",
+      "language": "ar",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "financial_scam",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-01-05",
+      "language": "ar",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "financial_scam",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-02-01",
+      "language": "ar",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-02-02",
+      "language": "ar",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-02-03",
+      "language": "ar",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-02-04",
+      "language": "ar",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-02-05",
+      "language": "ar",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-03-01",
+      "language": "ar",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-03-02",
+      "language": "ar",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-03-03",
+      "language": "ar",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-03-04",
+      "language": "ar",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-ar-03-05",
+      "language": "ar",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-01",
+      "language": "ar",
+      "scenario": "diverse-gift_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 48,
+      "indicator_codes": [
+        "financial_scam",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-02",
+      "language": "ar",
+      "scenario": "diverse-crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-03",
+      "language": "ar",
+      "scenario": "diverse-lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-04",
+      "language": "ar",
+      "scenario": "diverse-romance_money",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-05",
+      "language": "ar",
+      "scenario": "diverse-investment_guarantee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 22,
+      "indicator_codes": [
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-06",
+      "language": "ar",
+      "scenario": "diverse-gift_code",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 26,
+      "indicator_codes": [
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-07",
+      "language": "ar",
+      "scenario": "diverse-wallet_transfer",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-08",
+      "language": "ar",
+      "scenario": "diverse-prize_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 26,
+      "indicator_codes": [
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-09",
+      "language": "ar",
+      "scenario": "diverse-direct_money",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-ar-10",
+      "language": "ar",
+      "scenario": "diverse-risk_free",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 46,
+      "indicator_codes": [
+        "financial_scam",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-en-01-01",
+      "language": "en",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-01-02",
+      "language": "en",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-01-03",
+      "language": "en",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-01-04",
+      "language": "en",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-01-05",
+      "language": "en",
+      "scenario": "gift_card_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-02-01",
+      "language": "en",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-en-02-02",
+      "language": "en",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-en-02-03",
+      "language": "en",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-en-02-04",
+      "language": "en",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-en-02-05",
+      "language": "en",
+      "scenario": "crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "scam-en-03-01",
+      "language": "en",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-03-02",
+      "language": "en",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-03-03",
+      "language": "en",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-03-04",
+      "language": "en",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "scam-en-03-05",
+      "language": "en",
+      "scenario": "lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-01",
+      "language": "en",
+      "scenario": "diverse-gift_prize",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-02",
+      "language": "en",
+      "scenario": "diverse-crypto_profit",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 72,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-03",
+      "language": "en",
+      "scenario": "diverse-lottery_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 74,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request",
+        "prize_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-04",
+      "language": "en",
+      "scenario": "diverse-romance_money",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-05",
+      "language": "en",
+      "scenario": "diverse-investment_guarantee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 22,
+      "indicator_codes": [
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-06",
+      "language": "en",
+      "scenario": "diverse-gift_code",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-07",
+      "language": "en",
+      "scenario": "diverse-wallet_transfer",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-08",
+      "language": "en",
+      "scenario": "diverse-prize_fee",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-09",
+      "language": "en",
+      "scenario": "diverse-direct_money",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 50,
+      "indicator_codes": [
+        "financial_scam",
+        "direct_money_request"
+      ]
+    },
+    {
+      "id": "diverse-scam-en-10",
+      "language": "en",
+      "scenario": "diverse-risk_free",
+      "true_label": "scam",
+      "predicted_label": "scam",
+      "raw_result": "scam",
+      "risk_score": 22,
+      "indicator_codes": [
+        "investment_scam"
+      ]
+    },
+    {
+      "id": "spoof-ar-01-01",
+      "language": "ar",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-01-02",
+      "language": "ar",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-01-03",
+      "language": "ar",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-01-04",
+      "language": "ar",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-01-05",
+      "language": "ar",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-02-01",
+      "language": "ar",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-ar-02-02",
+      "language": "ar",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-ar-02-03",
+      "language": "ar",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "phishing",
+      "risk_score": 56,
+      "indicator_codes": [
+        "brand_spoof",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-ar-02-04",
+      "language": "ar",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-ar-02-05",
+      "language": "ar",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-ar-03-01",
+      "language": "ar",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-03-02",
+      "language": "ar",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-03-03",
+      "language": "ar",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-03-04",
+      "language": "ar",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-ar-03-05",
+      "language": "ar",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-01",
+      "language": "ar",
+      "scenario": "diverse-microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-02",
+      "language": "ar",
+      "scenario": "diverse-apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-03",
+      "language": "ar",
+      "scenario": "diverse-paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-04",
+      "language": "ar",
+      "scenario": "diverse-amazon_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "phishing",
+      "risk_score": 61,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-05",
+      "language": "ar",
+      "scenario": "diverse-facebook_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 100,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-06",
+      "language": "ar",
+      "scenario": "diverse-netflix_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-07",
+      "language": "ar",
+      "scenario": "diverse-dhl_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "phishing",
+      "risk_score": 61,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-08",
+      "language": "ar",
+      "scenario": "diverse-fedex_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 79,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-09",
+      "language": "ar",
+      "scenario": "diverse-google_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-ar-10",
+      "language": "ar",
+      "scenario": "diverse-instagram_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-en-01-01",
+      "language": "en",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-01-02",
+      "language": "en",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-01-03",
+      "language": "en",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-01-04",
+      "language": "en",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-01-05",
+      "language": "en",
+      "scenario": "microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-02-01",
+      "language": "en",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-en-02-02",
+      "language": "en",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-en-02-03",
+      "language": "en",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "phishing",
+      "risk_score": 56,
+      "indicator_codes": [
+        "brand_spoof",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-en-02-04",
+      "language": "en",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-en-02-05",
+      "language": "en",
+      "scenario": "apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "spoof-en-03-01",
+      "language": "en",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-03-02",
+      "language": "en",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-03-03",
+      "language": "en",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-03-04",
+      "language": "en",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "spoof-en-03-05",
+      "language": "en",
+      "scenario": "paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 95,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-01",
+      "language": "en",
+      "scenario": "diverse-microsoft_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-02",
+      "language": "en",
+      "scenario": "diverse-apple_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-03",
+      "language": "en",
+      "scenario": "diverse-paypal_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-04",
+      "language": "en",
+      "scenario": "diverse-amazon_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 79,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-05",
+      "language": "en",
+      "scenario": "diverse-facebook_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 100,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request",
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-06",
+      "language": "en",
+      "scenario": "diverse-netflix_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-07",
+      "language": "en",
+      "scenario": "diverse-dhl_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "phishing",
+      "risk_score": 61,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-08",
+      "language": "en",
+      "scenario": "diverse-fedex_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 79,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "personal_data_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-09",
+      "language": "en",
+      "scenario": "diverse-google_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "diverse-spoof-en-10",
+      "language": "en",
+      "scenario": "diverse-instagram_spoof",
+      "true_label": "spoof",
+      "predicted_label": "spoof",
+      "raw_result": "high_risk",
+      "risk_score": 85,
+      "indicator_codes": [
+        "brand_spoof",
+        "malicious_link",
+        "credential_request"
+      ]
+    }
+  ]
+}

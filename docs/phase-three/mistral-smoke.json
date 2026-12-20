@@ -1,0 +1,8 @@
+{
+  "status": "error",
+  "error_type": "RuntimeError",
+  "detail": "Mistral API returned status 401",
+  "api_key_disclosed": false,
+  "fallback": "local_heuristics",
+  "real_inference_verified": false
+}

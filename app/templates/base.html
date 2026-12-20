@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cybera Email Security AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="nav container" aria-label="التنقل الرئيسي">
+        <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">C</span> Cybera</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="فتح القائمة" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+        <div class="nav-links" id="primary-navigation" data-nav-links>
+            {% if current_user %}
+                <a href="{{ url_for('scans.dashboard') }}">لوحة التحكم</a>
+                <a href="{{ url_for('scans.scan') }}">فحص بريد</a>
+                <a href="{{ url_for('scans.history') }}">السجل</a>
+                <a href="{{ url_for('auth.settings') }}">الإعدادات</a>
+                <form method="post" action="{{ url_for('auth.logout') }}" class="nav-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="link-button">تسجيل الخروج</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a>
+                <a class="button button-small" href="{{ url_for('auth.signup') }}">إنشاء حساب</a>
+            {% endif %}
+            <a href="{{ url_for('privacy') }}">الخصوصية والأمان</a>
+        </div>
+    </nav>
+</header>
+<main class="container main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack" aria-live="polite">
+                {% for category, message in messages %}
+                    {% if category in ['verification_url', 'reset_url'] %}
+                        <div class="flash flash-info">
+                            <span>{{ 'رابط تفعيل الحساب' if category == 'verification_url' else 'رابط استعادة كلمة المرور' }} — بيئة التطوير:</span>
+                            <a class="button button-small" href="{{ message }}">فتح الرابط</a>
+                        </div>
+                    {% else %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <div class="container footer-content">
+        <span>Cybera Email Security AI</span>
+        <span>أداة مساعدة للكشف عن التصيد والاحتيال — لا تفتح الروابط قبل التحقق.</span>
+    </div>
+</footer>
+</body>
+</html>
