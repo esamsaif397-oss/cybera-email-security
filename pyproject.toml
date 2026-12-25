@@ -1,0 +1,22 @@
+[project]
+name = "cybera-email-security"
+version = "1.0.0"
+description = "Cybera Email Security AI on Cloudflare Workers and D1"
+requires-python = ">=3.12"
+dependencies = [
+  "Flask>=3.1,<4",
+  "reportlab>=4,<6",
+  "arabic-reshaper>=3,<4",
+  "python-bidi>=0.6,<1",
+  "cryptography>=44,<50",
+  "workers-runtime-sdk>=1.9",
+]
+
+[dependency-groups]
+dev = ["workers-py>=1.9"]
+
+[tool.pywrangler]
+main = "src/worker.py"
+
+[tool.setuptools.package-data]
+app = ["templates/*.html", "static/**/*"]

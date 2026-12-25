@@ -1,7 +1,7 @@
 import os
 import sqlite3
 
-from flask import current_app, g
+from flask import current_app, g, request
 
 
 SCHEMA = """
@@ -93,6 +93,13 @@ CREATE INDEX IF NOT EXISTS idx_scans_user_result ON scans(user_id, result);
 
 def get_db():
     if "db" not in g:
+        if current_app.config.get("CLOUDFLARE_WORKER"):
+            from .d1 import D1Database
+            worker_env = request.environ.get("workers.env")
+            if worker_env is None or not hasattr(worker_env, "DB"):
+                raise RuntimeError("Cloudflare D1 binding DB is unavailable")
+            g.db = D1Database(worker_env.DB)
+            return g.db
         database_url = current_app.config.get("DATABASE_URL")
         if database_url:
             from .postgres import PostgresDatabase
@@ -143,5 +150,8 @@ def init_db():
 
 def init_app(app):
     app.teardown_appcontext(close_db)
+    if app.config.get("CLOUDFLARE_WORKER"):
+        # D1 schema is applied through versioned SQL migrations before deploy.
+        return
     with app.app_context():
         init_db()
