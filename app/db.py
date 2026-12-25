@@ -93,6 +93,15 @@ CREATE INDEX IF NOT EXISTS idx_scans_user_result ON scans(user_id, result);
 
 def get_db():
     if "db" not in g:
+        if current_app.config.get("CLOUDFLARE_WORKER"):
+            from workers import env
+            from .d1 import D1Database
+
+            binding = getattr(env, "DB", None)
+            if binding is None:
+                raise RuntimeError("Cloudflare D1 binding DB is unavailable")
+            g.db = D1Database(binding)
+            return g.db
         database_url = current_app.config.get("DATABASE_URL")
         if database_url:
             from .postgres import PostgresDatabase
@@ -143,5 +152,8 @@ def init_db():
 
 def init_app(app):
     app.teardown_appcontext(close_db)
+    if app.config.get("CLOUDFLARE_WORKER"):
+        # D1 schema is managed by versioned migrations, not app startup.
+        return
     with app.app_context():
         init_db()
