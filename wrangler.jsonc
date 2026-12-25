@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cybera-email-security",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["python_workers"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cybera-email-security",
+      "database_id": "36ff75b0-30ab-4e72-bcd7-9c9307d2164a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
