@@ -20,7 +20,7 @@ jobs:
       - name: Check dependencies
         run: python -m pip check
       - name: Compile Python files
-        run: python -m py_compile app.py run.py wsgi.py app/*.py scripts/*.py tests/*.py
+        run: python -m py_compile app.py run.py wsgi.py app/*.py scripts/*.py tests/*.py cloudflare/*.py
       - name: Security checks
         run: |
           bandit -r app scripts -q
